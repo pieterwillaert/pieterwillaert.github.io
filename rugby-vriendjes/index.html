@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Rugby Vriendjes</title>
+<meta name="description" content="Een rugbyspelletje voor kleuters: teken een lijn, leg de bal neer en pas naar achter.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rugby">
+<meta name="theme-color" content="#2f8f46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--grass:#3f9d55;--deep:#1f5f34;--sun:#ffd23f;--sky:#e9f7ff;--ink:#1d2b3a;--red:#e2463f;--blue:#2d6cdf;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font-family:"Avenir Next","Nunito","Trebuchet MS",system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.screen{position:fixed;inset:0;display:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen.show{display:flex}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,40,25,.55);z-index:20}
+.overlay.show{display:flex}
+.card{background:var(--white);border-radius:36px;padding:28px 36px;box-shadow:0 12px 0 rgba(0,0,0,.18);text-align:center;max-width:min(720px,92vw)}
+.big{min-width:120px;min-height:120px;border-radius:32px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.big svg{width:64px;height:64px}
+.go{background:var(--sun)}.home{background:#9fd3ff}.again{background:#ffb4a8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle at 50% 20%,#7cd18d,#2f8f46 70%)}
+#home h1{margin:0;font-size:clamp(40px,7vw,76px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.25);letter-spacing:.5px}
+.levels{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
+.level{width:clamp(180px,24vw,260px);height:clamp(180px,24vw,260px);border-radius:40px;background:#fff;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.2);padding:0}
+.level:active{transform:translateY(8px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.level canvas{width:100%;height:100%;display:block;border-radius:40px}
+.level .done{position:absolute;right:-10px;top:-10px;width:64px;height:64px;border-radius:50%;background:var(--sun);display:none;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.level .done.on{display:flex}
+.level .done svg{width:40px;height:40px}
+.homeRow{display:flex;gap:24px}
+#albumBtn{background:#ffe7a3}
+#parentBtn{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+#parentBtn svg{width:40px;height:40px}
+#parentBtn .ring{position:absolute;inset:0;width:72px;height:72px;transform:rotate(-90deg)}
+</style>
+<section id="home" class="screen show">
+  <h1>Rugby Vriendjes</h1>
+  <div class="levels">
+    <button class="level" data-level="1" aria-label="Spel 1: loop naar de lijn"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
+    <button class="level" data-level="2" aria-label="Spel 2: leg de bal neer"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
+    <button class="level" data-level="4" aria-label="Spel 3: pas naar achter"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
+  </div>
+  <div class="homeRow">
+    <button id="albumBtn" class="big" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
+  </div>
+  <button id="parentBtn" aria-label="Voor ouders: 3 seconden vasthouden"><svg class="ring" viewBox="0 0 72 72"><circle id="parentRing" cx="36" cy="36" r="32" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#fff"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</section>
+
+<style>
+#game{background:var(--deep)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.corner{position:absolute;top:calc(14px + env(safe-area-inset-top));width:96px;height:96px;border-radius:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.25);z-index:5}
+.corner svg{width:52px;height:52px}
+#homeBtn{left:calc(14px + env(safe-area-inset-left));background:#9fd3ff}
+#againBtn{right:calc(14px + env(safe-area-inset-right));background:#ffb4a8}
+</style>
+<section id="game" class="screen">
+  <canvas id="cv"></canvas>
+  <button id="homeBtn" class="corner" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <button id="againBtn" class="corner" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>
+
+<style>
+#album{flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle at 50% 20%,#ffe7a3,#ffb35c 75%)}
+#album h2,#parent h2{margin:0;font-size:clamp(34px,5vw,56px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+#stickers{display:grid;grid-template-columns:repeat(4,clamp(120px,16vw,170px));gap:2.4vw}
+.slot{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.45);border:5px dashed rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:48px;color:rgba(255,255,255,.95);font-weight:800}
+.slot canvas{width:100%;height:100%;border-radius:50%}
+.slot.got{border:0;background:none}
+</style>
+<section id="album" class="screen">
+  <h2>Mijn stickers</h2>
+  <div id="stickers"></div>
+  <button class="big home" data-go="home" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+</section>
+
+<style>
+#parent{flex-direction:column;align-items:center;justify-content:center;background:#20563a;padding:24px;overflow:auto;touch-action:pan-y}
+#parent .card{text-align:left;max-width:760px;width:100%;font-size:18px;line-height:1.5}
+#parent h3{margin:18px 0 6px;font-size:20px}
+#parent p{margin:4px 0}
+.pbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.pbtn{min-height:52px;padding:0 20px;border-radius:16px;background:#e8eef5;font-weight:700;font-size:17px}
+.pbtn.warn{background:#ffd9d4;color:#8a1c12}
+.pbtn.dark{background:#1d2b3a;color:#fff}
+</style>
+<section id="parent" class="screen">
+  <h2>Voor ouders</h2>
+  <div class="card">
+    <p>Rugby Vriendjes leert de eerste regels van tagrugby: naar de juiste lijn lopen, de bal neerleggen voor een try en naar achter passen. Speel samen, een tiental minuten is genoeg.</p>
+    <div id="tipList"></div>
+    <div class="pbtns">
+      <button class="pbtn" id="voiceTest">Test de stem</button>
+      <button class="pbtn" id="breakToggle">Pauze na 10 minuten: aan</button>
+      <button class="pbtn warn" id="resetBtn">Stickers wissen</button>
+      <button class="pbtn dark" data-go="home">Terug</button>
+    </div>
+    <p id="voiceInfo" style="font-size:14px;color:#5b6b7a;margin-top:12px"></p>
+  </div>
+</section>
+
+<style>
+#done .card{display:flex;flex-direction:column;align-items:center;gap:14px}
+#done h2{margin:0;font-size:56px;color:#f08c00}
+#doneSticker{width:220px;height:220px;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+.drow{display:flex;gap:20px}
+.tipLink{background:none;color:#5b6b7a;font-size:16px;text-decoration:underline;padding:8px}
+#tip .card{font-size:20px;line-height:1.5;text-align:left}
+#break .card h2{margin:0 0 6px;font-size:44px;color:#2f8f46}
+#breakHold{position:relative}
+</style>
+<div id="done" class="overlay">
+  <div class="card">
+    <h2>Super!</h2>
+    <canvas id="doneSticker" width="440" height="440"></canvas>
+    <div class="drow">
+      <button class="big home" id="doneHome" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button class="big again" id="doneAgain" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="big go" id="doneNext" aria-label="Volgend spel"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button class="tipLink" id="tipBtn">Tip voor ouders</button>
+  </div>
+</div>
+<div id="tip" class="overlay">
+  <div class="card"><p id="tipText"></p><div class="pbtns"><button class="pbtn dark" id="tipClose">Sluiten</button></div></div>
+</div>
+<div id="break" class="overlay">
+  <div class="card">
+    <h2>Tijd voor een pauze!</h2>
+    <p style="font-size:22px;margin:0 0 16px">Goed gespeeld. Nu even echt rugby spelen?</p>
+    <button class="pbtn" id="breakHold">Ouders: 3 seconden vasthouden om verder te spelen</button>
+  </div>
+</div>
+
+<script>
+{
+// ============================================================ setup
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('rv.' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('rv.' + k, JSON.stringify(v)); }catch(e){} }
+};
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ============================================================ voice + sound
+const LINES = {
+  welcome:'Hallo! Kies een spelletje.',
+  i1:'Kijk, de haas heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
+  hintDraw:'Teken een lijn, van de haas naar de lijn daar.',
+  wrong:'Oei, de andere kant! We lopen naar die lijn daar.',
+  out:'Oei, buiten de lijn! Blijf op het veld.',
+  notThere:'Bijna! Teken nog een lijn, tot achter de lijn.',
+  try1:'Try! Super gedaan!',
+  i2:'Loop met de bal tot achter de lijn.',
+  ground:'Leg de bal neer! Tik op de bal.',
+  try2:'Try! Je hebt de bal goed neergelegd!',
+  i4:'De das staat in de weg! Tik op een vriendje om de bal te geven.',
+  dragHare:'Geef de bal aan een vriendje. Tik op een vriendje.',
+  forward:'Oei! Niet naar voren passen. De bal moet naar achter.',
+  backOk:'Goed zo! Naar achter gepast. Teken nu een lijn voor de beer.',
+  try4:'Try! Jullie hebben samen gescoord!',
+  album:'Kijk, al je stickers!',
+  pause:'Tijd voor een pauze! Nu echt rugby spelen?'
+};
+let voice = null;
+function pickVoice(){
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  voice = vs.find(v => /^nl[-_]BE/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null;
+  const info = $('#voiceInfo');
+  if (info) info.textContent = voice ? 'Stem: ' + voice.name + ' (' + voice.lang + ')' : 'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.';
+}
+if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(key){
+  const text = LINES[key] || key;
+  if (!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : 'nl-BE';
+    if (voice) u.voice = voice;
+    u.rate = 0.92; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+let actx = null;
+function audio(){
+  if (!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function whistle(){
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+  o.type = 'sine'; o.frequency.value = 2600; lfo.frequency.value = 28; lg.gain.value = 180;
+  lfo.connect(lg); lg.connect(o.frequency); o.connect(g); g.connect(a.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.03); g.gain.setValueAtTime(0.12, t + 0.45); g.gain.linearRampToValueAtTime(0, t + 0.55);
+  o.start(t); lfo.start(t); o.stop(t + 0.6); lfo.stop(t + 0.6);
+}
+function chime(){
+  const a = audio(); if (!a) return;
+  [523, 659, 784, 1047].forEach((f, i) => {
+    const t = a.currentTime + i * 0.12, o = a.createOscillator(), g = a.createGain();
+    o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+    o.start(t); o.stop(t + 0.55);
+  });
+}
+function pop(){
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.frequency.setValueAtTime(400, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.12);
+  o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+  o.start(t); o.stop(t + 0.2);
+}
+
+// ============================================================ drawing animals
+const ANIMALS = {
+  hare:  {head:'#ead7b7', ear:'#ead7b7', inner:'#f6b6c2', shirt:'#2d6cdf', hoop:'#ffffff', name:'haas'},
+  bear:  {head:'#9a6233', ear:'#9a6233', inner:'#c98c58', shirt:'#2d6cdf', hoop:'#ffffff', name:'beer'},
+  fox:   {head:'#ef7a2f', ear:'#ef7a2f', inner:'#2a1a10', shirt:'#2d6cdf', hoop:'#ffffff', name:'vos'},
+  badger:{head:'#9aa3ab', ear:'#3a3f45', inner:'#3a3f45', shirt:'#e2463f', hoop:'#ffd23f', name:'das'}
+};
+function drawAnimal(c, kind, x, y, r, o = {}){
+  const A = ANIMALS[kind];
+  c.save(); c.translate(x, y);
+  const bob = o.bob || 0;
+  // shadow
+  c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(0, r * 1.05, r * 0.95, r * 0.32, 0, 0, Math.PI * 2); c.fill();
+  c.translate(0, bob);
+  // ribbons (tag rugby belt)
+  c.fillStyle = kind === 'badger' ? '#ffd23f' : '#ffd23f';
+  c.save(); c.rotate(0.35); c.fillRect(-r * 1.05, r * 0.35, r * 0.25, r * 0.75); c.restore();
+  c.save(); c.rotate(-0.35); c.fillRect(r * 0.8, r * 0.35, r * 0.25, r * 0.75); c.restore();
+  // body / shirt
+  c.fillStyle = A.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * 0.9, r * 0.72, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = A.hoop; c.fillRect(-r * 0.86, r * 0.32, r * 1.72, r * 0.22);
+  // ears
+  c.fillStyle = A.ear;
+  if (kind === 'hare'){
+    for (const s of [-1, 1]){ c.save(); c.translate(s * r * 0.32, -r * 0.85); c.rotate(s * 0.18); c.beginPath(); c.ellipse(0, -r * 0.55, r * 0.2, r * 0.62, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.inner; c.beginPath(); c.ellipse(0, -r * 0.52, r * 0.1, r * 0.45, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.ear; c.restore(); }
+  } else if (kind === 'fox'){
+    for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.15, -r * 0.85); c.lineTo(s * r * 0.62, -r * 1.35); c.lineTo(s * r * 0.75, -r * 0.55); c.closePath(); c.fill(); }
+  } else {
+    for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.52, -r * 0.82, r * 0.26, 0, Math.PI * 2); c.fill(); c.fillStyle = A.inner; c.beginPath(); c.arc(s * r * 0.52, -r * 0.82, r * 0.13, 0, Math.PI * 2); c.fill(); c.fillStyle = A.ear; }
+  }
+  // head
+  c.fillStyle = A.head; c.beginPath(); c.arc(0, -r * 0.35, r * 0.7, 0, Math.PI * 2); c.fill();
+  if (kind === 'badger'){ c.fillStyle = '#fff'; c.beginPath(); c.ellipse(0, -r * 0.5, r * 0.16, r * 0.55, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#3a3f45'; for (const s of [-1, 1]){ c.beginPath(); c.ellipse(s * r * 0.33, -r * 0.4, r * 0.16, r * 0.3, s * 0.4, 0, Math.PI * 2); c.fill(); } }
+  if (kind === 'fox' || kind === 'hare'){ c.fillStyle = '#fff8ee'; c.beginPath(); c.ellipse(0, -r * 0.12, r * 0.38, r * 0.28, 0, 0, Math.PI * 2); c.fill(); }
+  if (kind === 'bear'){ c.fillStyle = '#c98c58'; c.beginPath(); c.ellipse(0, -r * 0.15, r * 0.3, r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
+  // eyes + nose + smile
+  c.fillStyle = '#1d1d1d';
+  for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25, -r * 0.45, r * 0.09, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = '#fff'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25 + r * 0.03, -r * 0.48, r * 0.035, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#2a1a10'; c.lineWidth = r * 0.05; c.lineCap = 'round'; c.beginPath(); c.arc(0, -r * 0.18, r * 0.14, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
+  if (o.cheeks !== false && kind !== 'badger'){ c.fillStyle = 'rgba(255,120,140,.35)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.45, -r * 0.2, r * 0.1, 0, Math.PI * 2); c.fill(); } }
+  c.restore();
+}
+function drawBall(c, x, y, r, rot = 0.5){
+  c.save(); c.translate(x, y); c.rotate(rot);
+  c.fillStyle = '#8a4b22'; c.beginPath(); c.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.12; c.beginPath(); c.moveTo(-r * 0.45, 0); c.lineTo(r * 0.45, 0); c.stroke();
+  c.lineWidth = r * 0.08; for (let i = -2; i <= 2; i++){ c.beginPath(); c.moveTo(i * r * 0.17, -r * 0.13); c.lineTo(i * r * 0.17, r * 0.13); c.stroke(); }
+  c.restore();
+}
+function drawStar(c, x, y, r, fill){
+  c.save(); c.translate(x, y); c.beginPath();
+  for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = r * 0.12; c.strokeStyle = '#fff'; c.stroke(); c.restore();
+}
+const STICKERS = { 1:{animal:'hare', bg:'#9fd3ff'}, 2:{animal:'hare', bg:'#ffd23f', ball:true}, 4:{animal:'bear', bg:'#7cd18d', friend:'hare'} };
+function drawSticker(cv, lvl){
+  const c = cv.getContext('2d'), w = cv.width, S = STICKERS[lvl];
+  c.clearRect(0, 0, w, w);
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, w / 2, w / 2, 0, Math.PI * 2); c.fill();
+  c.fillStyle = S.bg; c.beginPath(); c.arc(w / 2, w / 2, w * 0.45, 0, Math.PI * 2); c.fill();
+  if (S.friend) drawAnimal(c, S.friend, w * 0.33, w * 0.58, w * 0.16);
+  drawAnimal(c, S.animal, S.friend ? w * 0.6 : w / 2, w * 0.56, w * 0.21);
+  if (S.ball) drawBall(c, w * 0.72, w * 0.76, w * 0.1, -0.3);
+  drawStar(c, w * 0.8, w * 0.2, w * 0.12, '#ffb703');
+}
+function drawLevelIcon(cv, lvl){
+  const c = cv.getContext('2d'), w = cv.width;
+  c.fillStyle = '#4fb365'; c.fillRect(0, 0, w, w);
+  for (let i = 0; i < 6; i++){ c.fillStyle = i % 2 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.04)'; c.fillRect(i * w / 6, 0, w / 6, w); }
+  c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(w * 0.8, 0, w * 0.2, w);
+  c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(w * 0.8, 0); c.lineTo(w * 0.8, w); c.stroke();
+  if (lvl === 1){
+    c.strokeStyle = '#ffd23f'; c.lineWidth = 12; c.lineCap = 'round'; c.setLineDash([2, 22]);
+    c.beginPath(); c.moveTo(w * 0.3, w * 0.55); c.quadraticCurveTo(w * 0.55, w * 0.3, w * 0.88, w * 0.5); c.stroke(); c.setLineDash([]);
+    drawAnimal(c, 'hare', w * 0.27, w * 0.58, w * 0.15);
+  } else if (lvl === 2){
+    drawAnimal(c, 'hare', w * 0.55, w * 0.55, w * 0.15);
+    drawBall(c, w * 0.88, w * 0.68, w * 0.08, 0.3);
+    c.font = (w * 0.24) + 'px system-ui'; c.textAlign = 'center'; c.fillText('\u{1F446}', w * 0.88, w * 0.98);
+  } else {
+    drawAnimal(c, 'bear', w * 0.25, w * 0.72, w * 0.13);
+    drawAnimal(c, 'hare', w * 0.5, w * 0.38, w * 0.13);
+    c.strokeStyle = '#fff'; c.lineWidth = 7; c.setLineDash([10, 10]); c.beginPath(); c.moveTo(w * 0.42, w * 0.5); c.quadraticCurveTo(w * 0.28, w * 0.5, w * 0.27, w * 0.6); c.stroke(); c.setLineDash([]);
+    drawBall(c, w * 0.35, w * 0.48, w * 0.06, 0.8);
+  }
+}
+
+// ============================================================ screens
+let screen = 'home';
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('show', s.id === id));
+  screen = id;
+  if (id === 'home') refreshHome();
+  if (id === 'album') renderAlbum();
+  if (id === 'parent') renderParent();
+  if (id === 'game') resize();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pop(); show(b.dataset.go); }));
+function stickers(){ return store.get('stickers', []); }
+function refreshHome(){
+  const got = stickers();
+  document.querySelectorAll('.level').forEach(b => {
+    const l = +b.dataset.level;
+    drawLevelIcon(b.querySelector('canvas'), l);
+    b.querySelector('.done').classList.toggle('on', got.includes(l));
+  });
+}
+document.querySelectorAll('.level').forEach(b => b.addEventListener('click', () => { audio(); pop(); startLevel(+b.dataset.level); }));
+let welcomed = false;
+document.addEventListener('pointerdown', () => { audio(); if (!welcomed && screen === 'home'){ welcomed = true; } }, {once:false});
+$('#albumBtn').addEventListener('click', () => { pop(); show('album'); say('album'); });
+
+const ALBUM_ORDER = [1, 2, 4, 3, 5, 6, 7];
+function renderAlbum(){
+  const got = stickers(), box = $('#stickers');
+  box.innerHTML = '';
+  ALBUM_ORDER.forEach(l => {
+    const d = document.createElement('div'); d.className = 'slot';
+    if (STICKERS[l] && got.includes(l)){ d.classList.add('got'); const cv = document.createElement('canvas'); cv.width = cv.height = 340; d.appendChild(cv); drawSticker(cv, l); }
+    else d.textContent = '?';
+    box.appendChild(d);
+  });
+}
+
+// ---- parent gate: hold 3 seconds
+function holdGate(btn, ring, onDone){
+  let t0 = 0, raf = 0;
+  const len = ring ? 201 : 0;
+  const tick = () => {
+    const p = Math.min(1, (performance.now() - t0) / 3000);
+    if (ring) ring.style.strokeDashoffset = String(len * (1 - p));
+    else btn.style.background = `linear-gradient(90deg,#9be3ad ${p * 100}%,#e8eef5 ${p * 100}%)`;
+    if (p >= 1){ stop(); onDone(); } else raf = requestAnimationFrame(tick);
+  };
+  const stop = () => { cancelAnimationFrame(raf); if (ring) ring.style.strokeDashoffset = String(len); else btn.style.background = ''; };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(tick); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+}
+holdGate($('#parentBtn'), $('#parentRing'), () => show('parent'));
+
+const TIPS = {
+  1:'Rugby begint met de richting: we lopen altijd naar de lijn van de tegenstander. Vraag op training eens naar welke kant jullie lopen.',
+  2:'Een try telt pas als de bal de grond raakt achter de lijn. Kijk op training of de kinderen de bal echt neerleggen.',
+  4:'In rugby mag je alleen naar achter of opzij passen. Oefen thuis: zij loopt met de bal, jij loopt schuin achter haar en vraagt de bal.'
+};
+const TITLES = {1:'Spel 1 – Loop naar de lijn', 2:'Spel 2 – Leg de bal neer', 4:'Spel 3 – Pas naar achter'};
+let resetArmed = false;
+function renderParent(){
+  $('#tipList').innerHTML = [1, 2, 4].map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
+  $('#breakToggle').textContent = 'Pauze na 10 minuten: ' + (store.get('breakOn', true) ? 'aan' : 'uit');
+  resetArmed = false; $('#resetBtn').textContent = 'Stickers wissen';
+  pickVoice();
+}
+$('#voiceTest').addEventListener('click', () => say('try1'));
+$('#breakToggle').addEventListener('click', () => { store.set('breakOn', !store.get('breakOn', true)); renderParent(); });
+$('#resetBtn').addEventListener('click', () => {
+  if (!resetArmed){ resetArmed = true; $('#resetBtn').textContent = 'Zeker? Tik nog eens om te wissen'; return; }
+  store.set('stickers', []); resetArmed = false; $('#resetBtn').textContent = 'Stickers gewist';
+});
+
+// ============================================================ game world
+const FW = 60, FH = 36, TRY_X = 55, OWN_X = 5, PAD = 3.5;
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let view = {s: 10, ox: 0, oy: 0, w: 0, h: 0};
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const top = 70;
+  const s = Math.min(w / (FW + PAD * 2), (h - top) / (FH + PAD * 2));
+  view = {s, ox: (w - FW * s) / 2, oy: top + (h - top - FH * s) / 2, w, h, dpr};
+}
+window.addEventListener('resize', () => { if (screen === 'game') resize(); });
+const W2S = (x, y) => [view.ox + x * view.s, view.oy + y * view.s];
+const S2W = (x, y) => [(x - view.ox) / view.s, (y - view.oy) / view.s];
+
+let G = null; // current level state
+let playMs = store.get('playMs', 0), breakShownAt = -1;
+
+function makePlayer(kind, x, y){ return {kind, x, y, path: null, pi: 0, bob: 0, face: 1}; }
+const LEVELS = {
+  1: { intro:'i1', setup(g){ g.players = [makePlayer('hare', 12, 18)]; g.carrier = g.players[0]; g.arrow = true; } },
+  2: { intro:'i2', setup(g){ g.players = [makePlayer('hare', 14, 18)]; g.carrier = g.players[0]; g.arrow = true; g.needGround = true; } },
+  4: { intro:'i4', setup(g){
+        const hare = makePlayer('hare', 26, 18), bear = makePlayer('bear', 20, 26), fox = makePlayer('fox', 35, 10), badger = makePlayer('badger', 31.5, 18);
+        badger.opp = true; badger.face = -1;
+        g.players = [hare, bear, fox, badger]; g.carrier = hare; g.passLevel = true; g.needGround = true; g.arrow = false; } }
+};
+const NEXT = {1: 2, 2: 4, 4: null};
+
+function startLevel(lvl){
+  show('game');
+  G = {lvl, state:'plan', players:[], carrier:null, draw:null, ball:{x:0, y:0, state:'held'}, t:0, msgT:0, effects:[], confetti:[], marker:null, hand:false, lastHint:0, stateT:0};
+  LEVELS[lvl].setup(G);
+  G.idleSince = performance.now();
+  say(LEVELS[lvl].intro);
+}
+function resetLevel(){ if (G) startLevel(G.lvl); }
+$('#homeBtn').addEventListener('click', () => { pop(); try{ speechSynthesis.cancel(); }catch(e){} G = null; show('home'); });
+$('#againBtn').addEventListener('click', () => { pop(); resetLevel(); });
+
+// ---- input
+let ptr = null;
+cv.addEventListener('pointerdown', e => {
+  if (!G) return; e.preventDefault();
+  cv.setPointerCapture(e.pointerId);
+  const [x, y] = S2W(e.offsetX, e.offsetY);
+  ptr = {id: e.pointerId, x0: x, y0: y, t0: performance.now(), moved: 0};
+  G.idleSince = performance.now();
+  if (G.state === 'plan' && !G.passLevel && near(G.carrier, x, y, 5)){
+    G.draw = [[G.carrier.x, G.carrier.y], [x, y]];
+  } else if (G.state === 'plan' && G.passLevel && G.carrier.kind !== 'hare' && near(G.carrier, x, y, 5)){
+    G.draw = [[G.carrier.x, G.carrier.y], [x, y]];
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (!G || !ptr || e.pointerId !== ptr.id) return;
+  const [x, y] = S2W(e.offsetX, e.offsetY);
+  ptr.moved = Math.max(ptr.moved, Math.hypot(x - ptr.x0, y - ptr.y0));
+  if (G.draw){
+    const last = G.draw[G.draw.length - 1];
+    if (Math.hypot(x - last[0], y - last[1]) > 0.35) G.draw.push([x, Math.max(-PAD + 0.5, Math.min(FH + PAD - 0.5, y))]);
+  }
+});
+const endPtr = e => {
+  if (!G || !ptr || e.pointerId !== ptr.id) return;
+  const [x, y] = S2W(e.offsetX, e.offsetY);
+  const tap = ptr.moved < 1.2 && performance.now() - ptr.t0 < 600;
+  ptr = null;
+  if (G.draw){ const d = G.draw; G.draw = null; if (!tap) finishLine(d); else handleTap(x, y); return; }
+  if (tap) handleTap(x, y);
+  else if (G.state === 'plan' && G.passLevel && G.carrier.kind === 'hare') say('dragHare');
+};
+cv.addEventListener('pointerup', endPtr);
+cv.addEventListener('pointercancel', e => { ptr = null; if (G) G.draw = null; });
+const near = (p, x, y, r) => Math.hypot(p.x - x, p.y - y) <= r;
+
+function pathLen(p){ let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
+function smooth(p){
+  let pts = p;
+  for (let k = 0; k < 2; k++){
+    const out = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++){ const [a, b] = [pts[i], pts[i + 1]]; out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); }
+    out.push(pts[pts.length - 1]); pts = out;
+  }
+  return pts.map(([x, y]) => [Math.min(x, FW - 0.8), y]);
+}
+function finishLine(d){
+  if (pathLen(d) < 2.5){ return; }
+  const c = G.carrier, end = d[d.length - 1];
+  if (end[0] < c.x - 1 && end[0] < TRY_X){ G.flashArrow = performance.now(); say('wrong'); return; }
+  c.path = smooth(d); c.pi = 1; G.arrow = false;
+  G.state = 'run';
+}
+function handleTap(x, y){
+  if (G.state === 'ground' && Math.hypot(G.ball.x - x, G.ball.y - y) < 5.5){ groundBall(); return; }
+  if (G.state === 'plan' && G.passLevel && G.carrier.kind === 'hare'){
+    const target = G.players.find(p => !p.opp && p !== G.carrier && near(p, x, y, 5));
+    if (target){ throwPass(G.carrier, target); return; }
+    if (near(G.carrier, x, y, 5) || G.players.some(p => p.opp && near(p, x, y, 5))){ say('dragHare'); G.pulseFriends = performance.now(); }
+    return;
+  }
+  if (G.state === 'plan' && !G.passLevel && !near(G.carrier, x, y, 5)){ say('hintDraw'); G.arrow = true; G.flashArrow = performance.now(); }
+  if (G.state === 'plan' && G.passLevel && G.carrier.kind !== 'hare' && !near(G.carrier, x, y, 5)){ G.arrow = true; G.flashArrow = performance.now(); }
+}
+function throwPass(from, to){
+  G.state = 'pass';
+  const forward = to.x > from.x + 0.5;
+  G.pass = {from: [from.x + 1, from.y], to, forward, t: 0, dur: 0.8};
+  G.ball.state = 'flying';
+  pop();
+}
+function groundBall(){
+  G.state = 'scored';
+  G.ball.state = 'grounded';
+  celebrate();
+}
+function celebrate(){
+  G.state = 'scored'; G.stateT = 0;
+  chime(); say(G.lvl === 1 ? 'try1' : G.lvl === 2 ? 'try2' : 'try4');
+  for (let i = 0; i < 90; i++) G.confetti.push({x: G.ball.x + (Math.random() - 0.5) * 6, y: G.ball.y - 2, vx: (Math.random() - 0.5) * 18, vy: -Math.random() * 18 - 6, c: ['#ffd23f', '#e2463f', '#2d6cdf', '#ffffff', '#7cd18d'][i % 5], r: Math.random() * 6.28});
+  const got = stickers(); if (!got.includes(G.lvl)){ got.push(G.lvl); store.set('stickers', got); }
+  G.newSticker = true;
+}
+function stopPlay(kind, at){
+  G.state = 'stopped'; G.stateT = 0;
+  G.marker = {kind, x: at[0], y: at[1]};
+  whistle();
+  setTimeout(() => say(kind), 450);
+}
+
+// ---- update
+function update(dt){
+  if (!G) return;
+  G.t += dt; G.stateT += dt;
+  const c = G.carrier;
+  for (const p of G.players) p.bob = 0;
+  if (G.state === 'run' && c.path){
+    let step = 10 * dt;
+    while (step > 0 && c.pi < c.path.length){
+      const [tx, ty] = c.path[c.pi], dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy);
+      if (d <= step){ c.x = tx; c.y = ty; c.pi++; step -= d; } else { c.x += dx / d * step; c.y += dy / d * step; step = 0; }
+      if (dx) c.face = dx > 0 ? 1 : -1;
+      if (c.y < 0 || c.y > FH || c.x < 0){ stopPlay('out', [Math.max(0, c.x), Math.max(0, Math.min(FH, c.y))]); return; }
+      if (c.x >= TRY_X + 0.6 && !G.needGround){ G.ball.x = c.x + 1; G.ball.y = c.y + 1; G.ball.state = 'grounded'; celebrate(); return; }
+    }
+    c.bob = Math.abs(Math.sin(G.t * 16)) * -0.5;
+    if (c.pi >= c.path.length){
+      c.path = null;
+      if (c.x >= TRY_X){ G.state = 'ground'; G.groundSince = G.t; G.lastHint = G.t; say('ground'); }
+      else { G.state = 'plan'; G.arrow = true; say('notThere'); }
+    }
+  }
+  if (G.state === 'ground' && G.t - G.lastHint > 5){ G.lastHint = G.t; say('ground'); }
+  if (G.state === 'pass'){
+    const P = G.pass; P.t += dt;
+    const k = Math.min(1, P.t / P.dur), tx = P.to.x - 0.6, ty = P.to.y;
+    G.ball.x = P.from[0] + (tx - P.from[0]) * k; G.ball.y = P.from[1] + (ty - P.from[1]) * k - Math.sin(k * Math.PI) * 3; G.ball.rot = k * 9;
+    if (k >= 1){
+      if (P.forward){ stopPlay('forward', [P.to.x, P.to.y]); G.marker.back = [G.carrier.x, G.carrier.y]; }
+      else { G.carrier = P.to; G.ball.state = 'held'; G.state = 'plan'; G.arrow = true; chime(); say('backOk'); }
+    }
+  }
+  if (G.state === 'stopped' && G.stateT > 2.6) resetLevel();
+  if (G.state === 'scored' && G.stateT > 2.6 && G.newSticker){ G.newSticker = false; showDone(); }
+  if (G.ball.state === 'held'){ G.ball.x = G.carrier.x + 1.4 * G.carrier.face; G.ball.y = G.carrier.y + 0.6 + G.carrier.bob; G.ball.rot = 0.5 * G.carrier.face; }
+  for (const f of G.confetti){ f.vy += 30 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.r += dt * 6; }
+  // gentle reminder when nothing happens
+  if (G.state === 'plan' && performance.now() - G.idleSince > 9000){ G.idleSince = performance.now(); G.arrow = true; G.flashArrow = performance.now(); say(G.passLevel && G.carrier.kind === 'hare' ? 'i4' : 'hintDraw'); }
+  if (screen === 'game'){ playMs += dt * 1000; }
+}
+
+// ---- render
+function render(){
+  if (screen !== 'game' || !G) return;
+  const {dpr, s} = view;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#2b7a40'; ctx.fillRect(0, 0, view.w, view.h);
+  ctx.save(); ctx.translate(view.ox, view.oy); ctx.scale(s, s);
+  // grass stripes
+  for (let i = 0; i < 12; i++){ ctx.fillStyle = i % 2 ? '#47a45c' : '#4fb365'; ctx.fillRect(i * FW / 12, 0, FW / 12 + 0.02, FH); }
+  // in-goals
+  ctx.fillStyle = 'rgba(255,230,120,.28)'; ctx.fillRect(TRY_X, 0, FW - TRY_X, FH);
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(0, 0, OWN_X, FH);
+  const pulse = 0.5 + 0.5 * Math.sin(G.t * 4);
+  if (G.state === 'plan' || G.state === 'run'){ ctx.fillStyle = `rgba(255,210,63,${0.12 + 0.18 * pulse})`; ctx.fillRect(TRY_X, 0, FW - TRY_X, FH); }
+  // lines
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.3;
+  ctx.strokeRect(0, 0, FW, FH);
+  ctx.beginPath(); ctx.moveTo(OWN_X, 0); ctx.lineTo(OWN_X, FH); ctx.moveTo(TRY_X, 0); ctx.lineTo(TRY_X, FH); ctx.stroke();
+  ctx.lineWidth = 0.4; ctx.beginPath(); ctx.moveTo(TRY_X, 0); ctx.lineTo(TRY_X, FH); ctx.stroke();
+  ctx.setLineDash([1, 1]); ctx.lineWidth = 0.18; ctx.beginPath(); ctx.moveTo(FW / 2, 0); ctx.lineTo(FW / 2, FH); ctx.stroke(); ctx.setLineDash([]);
+  // posts
+  for (const px of [OWN_X, TRY_X]){ ctx.fillStyle = '#fff'; ctx.fillRect(px - 0.25, FH / 2 - 2.8, 0.5, 5.6); ctx.beginPath(); ctx.arc(px, FH / 2 - 2.8, 0.5, 0, 7); ctx.arc(px, FH / 2 + 2.8, 0.5, 0, 7); ctx.fill(); }
+  // hint arrow to the try zone
+  const flash = G.flashArrow && performance.now() - G.flashArrow < 1600;
+  if ((G.arrow && G.state === 'plan' && !G.draw && !(G.passLevel && G.carrier.kind === 'hare')) || flash){
+    const c = G.carrier, a = flash ? 0.9 : 0.35 + 0.35 * pulse, x0 = Math.min(c.x + 4, TRY_X - 6), y0 = c.y;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.25;
+    const L = TRY_X + 2 - x0;
+    ctx.beginPath(); ctx.moveTo(x0, y0 - 1); ctx.lineTo(x0 + L - 3, y0 - 1); ctx.lineTo(x0 + L - 3, y0 - 2.6); ctx.lineTo(x0 + L, y0); ctx.lineTo(x0 + L - 3, y0 + 2.6); ctx.lineTo(x0 + L - 3, y0 + 1); ctx.lineTo(x0, y0 + 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  // drawn / planned path
+  const drawPath = (pts, col) => { if (!pts || pts.length < 2) return; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 0.9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([0.1, 1.5]); ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts) ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.restore(); };
+  if (G.draw) drawPath(G.draw, '#ffd23f');
+  if (G.carrier.path) drawPath(G.carrier.path.slice(G.carrier.pi - 1).map((p, i) => i === 0 ? [G.carrier.x, G.carrier.y] : p), 'rgba(255,210,63,.8)');
+  // carrier halo when waiting
+  if (G.state === 'plan' && !(G.passLevel && G.carrier.kind === 'hare')){ ctx.strokeStyle = `rgba(255,255,255,${0.4 + 0.5 * pulse})`; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.arc(G.carrier.x, G.carrier.y + 0.3, 3.4 + pulse * 0.4, 0, 7); ctx.stroke(); }
+  // friends pulse in the pass level
+  if (G.passLevel && G.state === 'plan' && G.carrier.kind === 'hare'){
+    const extra = G.pulseFriends && performance.now() - G.pulseFriends < 1500 ? 0.9 : 0.5;
+    for (const p of G.players) if (!p.opp && p !== G.carrier){ ctx.strokeStyle = `rgba(255,255,255,${extra * (0.4 + 0.6 * pulse)})`; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.arc(p.x, p.y + 0.3, 3.4 + pulse * 0.5, 0, 7); ctx.stroke(); }
+  }
+  // players (sorted by y for depth)
+  [...G.players].sort((a, b) => a.y - b.y).forEach(p => drawAnimal(ctx, p.kind, p.x, p.y, 2.2, {bob: p.bob}));
+  // ball
+  if (G.ball.state !== 'grounded' || true) drawBall(ctx, G.ball.x, G.ball.y, G.ball.state === 'grounded' ? 1.1 : 0.95, G.ball.rot || 0.5);
+  // tap-the-ball hint
+  if (G.state === 'ground'){
+    const b = G.ball, k = Math.sin(G.t * 6) * 0.6;
+    ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${0.5 + 0.5 * pulse})`; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.arc(b.x, b.y, 2.6 + pulse, 0, 7); ctx.stroke();
+    ctx.font = '4.2px system-ui'; ctx.textAlign = 'center'; ctx.fillText('\u{1F446}', b.x + 0.4, b.y + 4.6 + k); ctx.restore();
+  }
+  // stoppage marker: whistle icon + back arrow
+  if (G.marker){
+    const m = G.marker;
+    ctx.save(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(m.x, m.y - 4, 2, 0, 7); ctx.fill();
+    ctx.fillStyle = '#e2463f'; ctx.font = 'bold 3px system-ui'; ctx.textAlign = 'center'; ctx.fillText(m.kind === 'out' ? '!' : '✕', m.x, m.y - 3);
+    if (m.kind === 'out'){ ctx.fillStyle = '#ffd23f'; ctx.fillRect(m.x - 0.15, m.y - 1, 0.3, 3); ctx.beginPath(); ctx.moveTo(m.x + 0.15, m.y - 1); ctx.lineTo(m.x + 2.2, m.y - 0.3); ctx.lineTo(m.x + 0.15, m.y + 0.4); ctx.fill(); }
+    if (m.back){
+      const [bx, by] = m.back, a = 0.6 + 0.4 * pulse;
+      ctx.globalAlpha = a; ctx.fillStyle = '#7cd18d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.25;
+      const x1 = bx - 2, y1 = by + 1, x2 = bx - 10, y2 = by + 6, ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save(); ctx.translate(x1, y1); ctx.rotate(ang); const L = Math.hypot(x2 - x1, y2 - y1);
+      ctx.beginPath(); ctx.moveTo(0, -0.9); ctx.lineTo(L - 2.6, -0.9); ctx.lineTo(L - 2.6, -2.2); ctx.lineTo(L, 0); ctx.lineTo(L - 2.6, 2.2); ctx.lineTo(L - 2.6, 0.9); ctx.lineTo(0, 0.9); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+  }
+  // confetti + TRY
+  for (const f of G.confetti){ ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.r); ctx.fillStyle = f.c; ctx.fillRect(-0.35, -0.2, 0.7, 0.4); ctx.restore(); }
+  ctx.restore();
+  if (G.state === 'scored'){
+    const k = Math.min(1, G.stateT * 3);
+    ctx.save(); ctx.translate(view.w / 2, view.h * 0.42); ctx.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k);
+    ctx.font = `900 ${Math.round(view.h * 0.16)}px "Avenir Next","Nunito",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.lineWidth = 14; ctx.strokeStyle = '#1d2b3a'; ctx.strokeText('TRY!', 0, 0); ctx.fillStyle = '#ffd23f'; ctx.fillText('TRY!', 0, 0); ctx.restore();
+  }
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  try{ update(dt); render(); }catch(e){ console.error(e); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ============================================================ done, tips, break
+function showDone(){
+  store.set('playMs', playMs);
+  drawSticker($('#doneSticker'), G.lvl);
+  $('#doneNext').style.display = NEXT[G.lvl] ? '' : 'none';
+  $('#done').classList.add('show');
+}
+function closeDone(){ $('#done').classList.remove('show'); }
+$('#doneHome').addEventListener('click', () => { pop(); closeDone(); G = null; show('home'); });
+$('#doneAgain').addEventListener('click', () => { pop(); closeDone(); if (!maybeBreak()) resetLevel(); });
+$('#doneNext').addEventListener('click', () => { pop(); closeDone(); const n = NEXT[G.lvl]; if (!maybeBreak()) startLevel(n); else G.pendingNext = n; });
+$('#tipBtn').addEventListener('click', () => { $('#tipText').textContent = TIPS[G.lvl]; $('#tip').classList.add('show'); });
+$('#tipClose').addEventListener('click', () => $('#tip').classList.remove('show'));
+function maybeBreak(){
+  if (!store.get('breakOn', true)) return false;
+  if (playMs < 10 * 60 * 1000) return false;
+  $('#break').classList.add('show'); say('pause');
+  return true;
+}
+holdGate($('#breakHold'), null, () => {
+  playMs = 0; store.set('playMs', 0);
+  $('#break').classList.remove('show');
+  if (G && G.pendingNext) startLevel(G.pendingNext); else if (G) resetLevel();
+});
+// a fresh day starts a fresh timer
+const today = new Date().toDateString();
+if (store.get('playDay', '') !== today){ store.set('playDay', today); playMs = 0; store.set('playMs', 0); }
+
+refreshHome();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+window.__rv = { get G(){ return G; }, W2S, startLevel, show, drawLevelIcon };
+}
+</script>
+</body>
+</html>
