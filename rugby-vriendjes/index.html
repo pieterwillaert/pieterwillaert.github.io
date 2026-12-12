@@ -60,14 +60,14 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 #parentBtn .ring{position:absolute;inset:0;width:72px;height:72px;transform:rotate(-90deg)}
 </style>
 <section id="home" class="screen show">
-  <h1>Rugby Vriendjes</h1>
+  <h1 data-i18n="title">Rugby Vriendjes</h1>
   <div class="pick">
-    <div class="whoRow" id="homeWho" role="radiogroup" aria-label="Kies je speler"></div>
-    <button id="kitBtn" class="big" aria-label="Kleedkamer"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 8-10 8s-8-3-10-8z" fill="#2d6cdf" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="32" width="24" height="6" fill="#fff"/></svg></button>
-    <button id="albumBtn" class="big" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
+    <div class="whoRow" id="homeWho" role="radiogroup" data-i18n-aria="pickPlayer" aria-label="Kies je speler"></div>
+    <button id="kitBtn" class="big" data-i18n-aria="kit" aria-label="Kleedkamer"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 8-10 8s-8-3-10-8z" fill="#2d6cdf" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="32" width="24" height="6" fill="#fff"/></svg></button>
+    <button id="albumBtn" class="big" data-i18n-aria="album" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
   </div>
   <div class="levels" id="levels"></div>
-  <button id="parentBtn" aria-label="Voor ouders: 3 seconden vasthouden"><svg class="ring" viewBox="0 0 72 72"><circle id="parentRing" cx="36" cy="36" r="32" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#fff"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button id="parentBtn" data-i18n-aria="parentBtn" aria-label="Voor ouders: 3 seconden vasthouden"><svg class="ring" viewBox="0 0 72 72"><circle id="parentRing" cx="36" cy="36" r="32" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#fff"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </section>
 
 <style>
@@ -80,8 +80,8 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 </style>
 <section id="game" class="screen">
   <canvas id="cv"></canvas>
-  <button id="homeBtn" class="corner" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-  <button id="againBtn" class="corner" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="homeBtn" class="corner" data-i18n-aria="home" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <button id="againBtn" class="corner" data-i18n-aria="again" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
 
 <style>
@@ -96,7 +96,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
   <h2 id="albumTitle">Mijn stickers</h2>
   <div class="whoRow" id="albumWho" role="radiogroup" aria-label="Wiens stickers"></div>
   <div id="stickers"></div>
-  <button class="big home" data-go="home" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <button class="big home" data-go="home" data-i18n-aria="back" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 </section>
 
 <style>
@@ -114,16 +114,16 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 #kitCount svg{width:30px;height:30px}
 </style>
 <section id="kit" class="screen">
-  <h2>Kleedkamer</h2>
+  <h2 data-i18n="kit">Kleedkamer</h2>
   <div id="kitCount"></div>
   <canvas id="kitPreview" width="460" height="460"></canvas>
-  <div class="kitRow" id="kitShirts" role="radiogroup" aria-label="Shirts"></div>
-  <div class="kitRow" id="kitAccs" role="radiogroup" aria-label="Extraatjes"></div>
-  <button class="big home" data-go="home" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <div class="kitRow" id="kitShirts" role="radiogroup" data-i18n-aria="shirts" aria-label="Shirts"></div>
+  <div class="kitRow" id="kitAccs" role="radiogroup" data-i18n-aria="extras" aria-label="Extraatjes"></div>
+  <button class="big home" data-go="home" data-i18n-aria="back" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 </section>
 
 <style>
-#parent{flex-direction:column;align-items:center;justify-content:center;background:#20563a;padding:24px;overflow:auto;touch-action:pan-y}
+#parent{flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;background:#20563a;padding:24px;overflow:auto;touch-action:pan-y}
 #parent .card{text-align:left;max-width:760px;width:100%;font-size:18px;line-height:1.5}
 #parent h3{margin:18px 0 6px;font-size:20px}
 #parent p{margin:4px 0}
@@ -133,18 +133,23 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .pbtn.dark{background:#1d2b3a;color:#fff}
 </style>
 <section id="parent" class="screen">
-  <h2>Voor ouders</h2>
+  <h2 data-i18n="parentTitle">Voor ouders</h2>
   <div class="card">
-    <p>Rugby Vriendjes leert de eerste regels van tagrugby: naar de juiste lijn lopen, de bal neerleggen voor een try en naar achter passen. Speel samen, een tiental minuten is genoeg.</p>
-    <div id="tipList"></div>
+    <p data-i18n="parentIntro">Rugby Vriendjes leert de eerste regels van tagrugby: naar de juiste lijn lopen, de bal neerleggen voor een try en naar achter passen. Speel samen, een tiental minuten is genoeg.</p>
     <div class="pbtns">
-      <button class="pbtn" id="voiceTest">Test het geluid</button>
-      <label class="pbtn" style="display:flex;align-items:center;gap:10px">Clubkleuren <input type="color" id="club1" style="width:44px;height:36px;border:0;background:none"> <input type="color" id="club2" style="width:44px;height:36px;border:0;background:none"></label>
+      <button class="pbtn lang" data-lang="nl">Nederlands</button>
+      <button class="pbtn lang" data-lang="fr">Français</button>
+      <button class="pbtn lang" data-lang="en">English</button>
+    </div>
+    <div class="pbtns">
+      <button class="pbtn" id="voiceTest" data-i18n="voiceTest">Test het geluid</button>
+      <label class="pbtn" style="display:flex;align-items:center;gap:10px"><span data-i18n="clubColors">Clubkleuren</span> <input type="color" id="club1" style="width:44px;height:36px;border:0;background:none"> <input type="color" id="club2" style="width:44px;height:36px;border:0;background:none"></label>
       <button class="pbtn" id="breakToggle">Pauze na 10 minuten: aan</button>
       <button class="pbtn warn" id="resetBtn">Alle stickers wissen</button>
-      <button class="pbtn dark" data-go="home">Terug</button>
+      <button class="pbtn dark" data-go="home" data-i18n="back">Terug</button>
     </div>
     <p id="voiceInfo" style="font-size:14px;color:#5b6b7a;margin-top:12px"></p>
+    <div id="tipList"></div>
   </div>
 </section>
 
@@ -161,26 +166,26 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 </style>
 <div id="done" class="overlay">
   <div class="card">
-    <h2>Super!</h2>
+    <h2 data-i18n="super">Super!</h2>
     <canvas id="doneSticker" width="440" height="440"></canvas>
-    <div id="newFriend" style="display:none;align-items:center;gap:14px;background:#fff4c7;border-radius:24px;padding:10px 18px"><canvas id="newFriendCv" width="200" height="200" style="width:96px;height:96px"></canvas><b style="font-size:26px;color:#c36b00">Nieuw vriendje!</b></div>
-    <div id="newKit" style="display:none;align-items:center;gap:10px;background:#e3f0ff;border-radius:24px;padding:8px 16px"><b style="font-size:20px;color:#1d5bb5">Nieuw in de kleedkamer!</b></div>
+    <div id="newFriend" style="display:none;align-items:center;gap:14px;background:#fff4c7;border-radius:24px;padding:10px 18px"><canvas id="newFriendCv" width="200" height="200" style="width:96px;height:96px"></canvas><b style="font-size:26px;color:#c36b00" data-i18n="newFriend">Nieuw vriendje!</b></div>
+    <div id="newKit" style="display:none;align-items:center;gap:10px;background:#e3f0ff;border-radius:24px;padding:8px 16px"><b style="font-size:20px;color:#1d5bb5" data-i18n="newKit">Nieuw in de kleedkamer!</b></div>
     <div class="drow">
-      <button class="big home" id="doneHome" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-      <button class="big again" id="doneAgain" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="big go" id="doneNext" aria-label="Volgend spel"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button class="big home" id="doneHome" data-i18n-aria="home" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button class="big again" id="doneAgain" data-i18n-aria="again" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="big go" id="doneNext" data-i18n-aria="next" aria-label="Volgend spel"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     </div>
-    <button class="tipLink" id="tipBtn">Tip voor ouders</button>
+    <button class="tipLink" id="tipBtn" data-i18n="tipBtn">Tip voor ouders</button>
   </div>
 </div>
 <div id="tip" class="overlay">
-  <div class="card"><p id="tipText"></p><div class="pbtns"><button class="pbtn dark" id="tipClose">Sluiten</button></div></div>
+  <div class="card"><p id="tipText"></p><div class="pbtns"><button class="pbtn dark" id="tipClose" data-i18n="close">Sluiten</button></div></div>
 </div>
 <div id="break" class="overlay">
   <div class="card">
-    <h2>Tijd voor een pauze!</h2>
-    <p style="font-size:22px;margin:0 0 16px">Goed gespeeld. Nu even echt rugby spelen?</p>
-    <button class="pbtn" id="breakHold">Ouders: 3 seconden vasthouden om verder te spelen</button>
+    <h2 data-i18n="breakTitle">Tijd voor een pauze!</h2>
+    <p style="font-size:22px;margin:0 0 16px" data-i18n="breakText">Goed gespeeld. Nu even echt rugby spelen?</p>
+    <button class="pbtn" id="breakHold" data-i18n="breakHold">Ouders: 3 seconden vasthouden om verder te spelen</button>
   </div>
 </div>
 
@@ -196,60 +201,194 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
 
-// ============================================================ voice + sound
-const LINES = {
-  pickDino:'Dit is de roze dino. Zij loopt supersnel!',
-  pickHare:'Dit is de haas. Hij loopt snel!',
-  pickTurtle:'Dit is de schildpad. Traag, maar met een sterk schild!',
-  pickKangaroo:'Dit is de kangoeroe. Hij kan over een das springen!',
-  pickUnicorn:'Dit is de eenhoorn. Kijk naar de regenboog!',
-  locked:'Maak eerst een stickerkaart helemaal vol. Dan krijg je een nieuw vriendje!',
-  shell:'Kloenk! Het schild beschermt je!',
-  hop:'Hop! Over de das gesprongen!',
-  newFriend:() => 'Hoera! Een nieuw vriendje: ' + (G && G.newFriend ? WHO[G.newFriend] : '') + '!',
-  kit:'De kleedkamer! Kies een shirt voor je ploeg.',
-  kitLocked:'Verzamel nog meer stickers voor dit.',
-  kitPick:'Mooi!',
-  hintDraw:() => 'Teken een lijn, van ' + (NAMES[G && G.carrier && G.carrier.kind] || who()) + ' naar de lijn daar.',
-  wrong:'Oei, de andere kant! We lopen naar die lijn daar.',
-  out:'Oei, buiten de lijn! Blijf op het veld.',
-  notThere:'Bijna! Teken nog een lijn, tot achter de lijn.',
-  ground:'Leg de bal neer! Tik op de bal.',
-  dragHare:'Geef de bal aan een vriendje. Tik op een vriendje.',
-  forward:'Oei! Niet naar voren passen. De bal moet naar achter.',
-  backOk:() => 'Goed zo! Naar achter gepast. Teken nu een lijn voor ' + (NAMES[G && G.carrier && G.carrier.kind] || 'je vriendje') + '.',
-  passAgain:'Goed zo! Nu nog een keer naar achter passen!',
-  tagged:'Getagd! Stop, en geef de bal aan een vriendje achter je.',
-  taggedRetry:'Oei, getagd! Probeer eens rond de das te lopen.',
-  supportWrong:() => 'Nee, achter ' + who() + '! Teken de beer naar de gele cirkel.',
-  supportOk:() => 'Goed zo! De beer staat klaar. Loop nu met ' + who() + ' naar de lijn.',
-  i1:() => 'Kijk, ' + who() + ' heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
-  i2:'Loop met de bal tot achter de lijn.',
-  i3:'Blijf binnen de witte lijnen! Loop naar de lijn aan de overkant.',
-  i4:'De das staat in de weg! Tik op een vriendje om de bal te geven.',
-  i5:'Twee dassen staan in de weg! Pas naar achter, en dan nog een keer.',
-  i6:'Pas op, de das wil je lintje pakken! Loop naar de lijn.',
-  i7:'Loop rond de das! Als hij je lintje pakt, proberen we opnieuw.',
-  i8:() => 'Help een vriendje! Zet eerst de beer in de gele cirkel, achter ' + who() + '.',
-  try1:'Try! Super gedaan!',
-  try2:'Try! Je hebt de bal goed neergelegd!',
-  try3:'Try! Netjes binnen de lijnen!',
-  try4:'Try! Jullie hebben samen gescoord!',
-  try5:'Try! Twee keer gepast, super!',
-  try6:'Try! Goed gepast na de tag!',
-  try7:'Try! Je liep er mooi omheen!',
-  try8:'Try! Samen sterk!',
-  album:'Kijk, al je stickers!',
-  albumHare:'De stickers van de haas.',
-  albumDino:'De stickers van de dino.',
-  pause:'Tijd voor een pauze! Nu echt rugby spelen?'
+// ============================================================ languages (nl, fr, en)
+const I18N = {
+  nl: {
+    voice: ['nl-BE', 'nl'],
+    names: {hare:'de haas', dino:'de dino', turtle:'de schildpad', kangaroo:'de kangoeroe', unicorn:'de eenhoorn', bear:'de beer', fox:'de vos'},
+    ui: {
+      title:'Rugby Vriendjes', kit:'Kleedkamer', super:'Super!', newFriend:'Nieuw vriendje!', newKit:'Nieuw in de kleedkamer!',
+      tipBtn:'Tip voor ouders', close:'Sluiten', breakTitle:'Tijd voor een pauze!', breakText:'Goed gespeeld. Nu even echt rugby spelen?',
+      breakHold:'Ouders: 3 seconden vasthouden om verder te spelen', parentTitle:'Voor ouders',
+      parentIntro:'Rugby Vriendjes leert de eerste regels van tagrugby: naar de juiste lijn lopen, de bal neerleggen voor een try en naar achter passen. Speel samen, een tiental minuten is genoeg.',
+      voiceTest:'Test het geluid', clubColors:'Clubkleuren', breakToggle: on => 'Pauze na 10 minuten: ' + (on ? 'aan' : 'uit'),
+      resetAll:'Alle stickers wissen', resetSure:'Zeker? Tik nog eens om te wissen', resetDone:'Stickers gewist', back:'Terug', language:'Taal',
+      stickersOf: k => 'Stickers van ' + I18N.nl.names[k], game:'Spel', home:'Naar huis', again:'Opnieuw', next:'Volgend spel', album:'Mijn stickers',
+      pickPlayer:'Kies je speler', parentBtn:'Voor ouders: 3 seconden vasthouden', shirts:'Shirts', extras:'Extraatjes',
+      tryWord:'TRY!', shellWord:'KLOENK!', hopWord:'HOP!', tagWord:'TAG!',
+      voiceFound: v => 'Stem: ' + v, voiceNone:'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.',
+      soundInfo: (st, sess, sp, list) => 'Geluid: ' + (st || 'nog niet gestart') + ' · audiosessie: ' + (sess || 'niet beschikbaar') + ' · spraak: ' + (sp ? 'ja' : 'nee') + ' · stemmen: ' + (list || 'geen gevonden')
+    },
+    titles: {1:'Spel 1 – Loop naar de lijn', 2:'Spel 2 – Leg de bal neer', 3:'Spel 3 – Blijf op het veld', 4:'Spel 4 – Pas naar achter',
+      5:'Spel 5 – Twee keer passen', 6:'Spel 6 – Getagd? Stop en pas', 7:'Spel 7 – Rond de verdediger', 8:'Spel 8 – Help een vriendje'},
+    tips: {
+      1:'Rugby begint met de richting: we lopen altijd naar de lijn van de tegenstander. Vraag op training eens naar welke kant jullie lopen.',
+      2:'Een try telt pas als de bal de grond raakt achter de lijn. Kijk op training of de kinderen de bal echt neerleggen.',
+      3:'Wie over de zijlijn loopt, is uit en het spel stopt. Wijs op het veld eens samen de witte lijnen aan.',
+      4:'In rugby mag je alleen naar achter of opzij passen. Oefen thuis: zij loopt met de bal, jij loopt schuin achter haar en vraagt de bal.',
+      5:'Rugby is samenspel: de bal gaat van hand tot hand, telkens naar achter. Oefen met drie: iedereen loopt schuin achter wie de bal heeft.',
+      6:'Bij tagrugby is een lintje trekken de tackle. Wie getagd wordt, stopt en geeft de bal snel aan een ploegmaat. Vraag de coach hoeveel stappen ze nog mag zetten.',
+      7:'Niet tegen de verdediger aan lopen, maar de ruimte zoeken: een stapje opzij werkt beter dan rechtdoor. Speel thuis tikkertje met een bal in de hand.',
+      8:'Steun betekent: dicht achter wie de bal heeft lopen, zodat die altijd kan passen. Kijk op training wie er achter de balhouder klaarstaat.'
+    },
+    lines: {
+      pickHare:'Dit is de haas. Hij loopt snel!', pickDino:'Dit is de roze dino. Zij loopt supersnel!',
+      pickTurtle:'Dit is de schildpad. Traag, maar met een sterk schild!', pickKangaroo:'Dit is de kangoeroe. Hij kan over een das springen!', pickUnicorn:'Dit is de eenhoorn. Kijk naar de regenboog!',
+      locked:'Maak eerst een stickerkaart helemaal vol. Dan krijg je een nieuw vriendje!',
+      shell:'Kloenk! Het schild beschermt je!', hop:'Hop! Over de das gesprongen!',
+      newFriend:() => 'Hoera! Een nieuw vriendje: ' + nameOf(G && G.newFriend) + '!',
+      kit:'De kleedkamer! Kies een shirt voor je ploeg.', kitLocked:'Verzamel nog meer stickers voor dit.', kitPick:'Mooi!',
+      hintDraw:() => 'Teken een lijn, van ' + (nameOf(carrierKind()) || who()) + ' naar de lijn daar.',
+      wrong:'Oei, de andere kant! We lopen naar die lijn daar.', out:'Oei, buiten de lijn! Blijf op het veld.',
+      notThere:'Bijna! Teken nog een lijn, tot achter de lijn.', ground:'Leg de bal neer! Tik op de bal.',
+      dragHare:'Geef de bal aan een vriendje. Tik op een vriendje.', forward:'Oei! Niet naar voren passen. De bal moet naar achter.',
+      backOk:() => 'Goed zo! Naar achter gepast. Teken nu een lijn voor ' + (nameOf(carrierKind()) || who()) + '.',
+      passAgain:'Goed zo! Nu nog een keer naar achter passen!',
+      tagged:'Getagd! Stop, en geef de bal aan een vriendje achter je.', taggedRetry:'Oei, getagd! Probeer eens rond de das te lopen.',
+      supportWrong:() => 'Nee, achter ' + who() + '! Teken de beer naar de gele cirkel.',
+      supportOk:() => 'Goed zo! De beer staat klaar. Loop nu met ' + who() + ' naar de lijn.',
+      i1:() => 'Kijk, ' + who() + ' heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
+      i2:'Loop met de bal tot achter de lijn.', i3:'Blijf binnen de witte lijnen! Loop naar de lijn aan de overkant.',
+      i4:'De das staat in de weg! Tik op een vriendje om de bal te geven.', i5:'Twee dassen staan in de weg! Pas naar achter, en dan nog een keer.',
+      i6:'Pas op, de das wil je lintje pakken! Loop naar de lijn.', i7:'Loop rond de das! Als hij je lintje pakt, proberen we opnieuw.',
+      i8:() => 'Help een vriendje! Zet eerst de beer in de gele cirkel, achter ' + who() + '.',
+      try1:'Try! Super gedaan!', try2:'Try! Je hebt de bal goed neergelegd!', try3:'Try! Netjes binnen de lijnen!', try4:'Try! Jullie hebben samen gescoord!',
+      try5:'Try! Twee keer gepast, super!', try6:'Try! Goed gepast na de tag!', try7:'Try! Je liep er mooi omheen!', try8:'Try! Samen sterk!',
+      album:'Kijk, al je stickers!', albumOf: k => 'De stickers van ' + nameOf(k) + '.', pause:'Tijd voor een pauze! Nu echt rugby spelen?'
+    }
+  },
+  fr: {
+    voice: ['fr-BE', 'fr'],
+    names: {hare:'le lièvre', dino:'la dino', turtle:'la tortue', kangaroo:'le kangourou', unicorn:'la licorne', bear:"l'ours", fox:'le renard'},
+    ui: {
+      title:'Les Copains du Rugby', kit:'Vestiaire', super:'Bravo !', newFriend:'Nouveau copain !', newKit:'Nouveau au vestiaire !',
+      tipBtn:'Conseil pour les parents', close:'Fermer', breakTitle:"C'est l'heure de la pause !", breakText:'Bien joué. Et si on jouait au vrai rugby ?',
+      breakHold:'Parents : maintenir 3 secondes pour continuer', parentTitle:'Pour les parents',
+      parentIntro:"Les Copains du Rugby apprend les premières règles du rugby à rubans : courir vers la bonne ligne, aplatir le ballon pour marquer un essai et passer vers l'arrière. Jouez ensemble, une dizaine de minutes suffit.",
+      voiceTest:'Tester le son', clubColors:'Couleurs du club', breakToggle: on => 'Pause après 10 minutes : ' + (on ? 'oui' : 'non'),
+      resetAll:'Effacer tous les autocollants', resetSure:'Sûr ? Touche encore pour effacer', resetDone:'Autocollants effacés', back:'Retour', language:'Langue',
+      stickersOf: k => 'Les autocollants ' + deFr(I18N.fr.names[k]), game:'Jeu', home:'Accueil', again:'Recommencer', next:'Jeu suivant', album:'Mes autocollants',
+      pickPlayer:'Choisis ton joueur', parentBtn:'Pour les parents : maintenir 3 secondes', shirts:'Maillots', extras:'Accessoires',
+      tryWord:'ESSAI !', shellWord:'BONK !', hopWord:'HOP !', tagWord:'TAG !',
+      voiceFound: v => 'Voix : ' + v, voiceNone:'Aucune voix française trouvée sur cet appareil. Les jeux fonctionnent aussi sans le son.',
+      soundInfo: (st, sess, sp, list) => 'Son : ' + (st || 'pas encore démarré') + ' · session audio : ' + (sess || 'indisponible') + ' · parole : ' + (sp ? 'oui' : 'non') + ' · voix : ' + (list || 'aucune')
+    },
+    titles: {1:'Jeu 1 – Cours vers la ligne', 2:'Jeu 2 – Aplatis le ballon', 3:'Jeu 3 – Reste sur le terrain', 4:"Jeu 4 – Passe vers l'arrière",
+      5:'Jeu 5 – Deux passes', 6:'Jeu 6 – Touché ? Stop et passe', 7:'Jeu 7 – Contourne le défenseur', 8:'Jeu 8 – Aide un copain'},
+    tips: {
+      1:"Le rugby commence par la direction : on court toujours vers la ligne de l'adversaire. Demandez-lui à l'entraînement vers quel côté on court.",
+      2:"Un essai compte seulement quand le ballon touche le sol derrière la ligne. Regardez à l'entraînement si les enfants aplatissent vraiment le ballon.",
+      3:'Celui qui passe la ligne de touche est sorti et le jeu s’arrête. Montrez ensemble les lignes blanches sur le terrain.',
+      4:"Au rugby, on ne peut passer que vers l'arrière ou sur le côté. À la maison : elle court avec le ballon, vous courez en diagonale derrière elle et demandez le ballon.",
+      5:"Le rugby, c'est jouer ensemble : le ballon passe de main en main, toujours vers l'arrière. Entraînez-vous à trois : chacun court en diagonale derrière le porteur.",
+      6:"Au rugby à rubans, arracher le ruban remplace le plaquage. Celui qui est touché s'arrête et passe vite le ballon à un coéquipier. Demandez à l'entraîneur combien de pas elle peut encore faire.",
+      7:"Ne pas foncer dans le défenseur, mais chercher l'espace : un pas de côté marche mieux que tout droit. À la maison, jouez à chat avec un ballon en main.",
+      8:"Le soutien, c'est courir juste derrière le porteur du ballon, pour qu'il puisse toujours passer. Regardez à l'entraînement qui se tient prêt derrière le porteur."
+    },
+    lines: {
+      pickHare:'Voici le lièvre. Il court vite !', pickDino:'Voici la dino rose. Elle court super vite !',
+      pickTurtle:'Voici la tortue. Lente, mais avec une carapace solide !', pickKangaroo:'Voici le kangourou. Il peut sauter par-dessus un blaireau !', pickUnicorn:"Voici la licorne. Regarde l'arc-en-ciel !",
+      locked:'Remplis d’abord une carte d’autocollants. Alors tu auras un nouveau copain !',
+      shell:'Bonk ! La carapace te protège !', hop:'Hop ! Par-dessus le blaireau !',
+      newFriend:() => 'Hourra ! Un nouveau copain : ' + nameOf(G && G.newFriend) + ' !',
+      kit:'Le vestiaire ! Choisis un maillot pour ton équipe.', kitLocked:'Collectionne encore des autocollants pour ça.', kitPick:'Joli !',
+      hintDraw:() => 'Trace une ligne depuis ' + (nameOf(carrierKind()) || who()) + " jusqu'à la ligne là-bas.",
+      wrong:"Oups, l'autre côté ! On court vers cette ligne-là.", out:'Oups, en touche ! Reste sur le terrain.',
+      notThere:"Presque ! Trace encore une ligne, jusqu'après la ligne.", ground:'Aplatis le ballon ! Touche le ballon.',
+      dragHare:'Donne le ballon à un copain. Touche un copain.', forward:"Oups ! Pas de passe en avant. Le ballon doit aller vers l'arrière.",
+      backOk:() => "Bravo ! Une passe vers l'arrière. Trace maintenant une ligne pour " + (nameOf(carrierKind()) || who()) + '.',
+      passAgain:"Bravo ! Encore une passe vers l'arrière !",
+      tagged:'Touché ! Arrête-toi, et donne le ballon à un copain derrière toi.', taggedRetry:'Oups, touché ! Essaie de contourner le blaireau.',
+      supportWrong:() => 'Non, derrière ' + who() + " ! Trace l'ours jusqu'au cercle jaune.",
+      supportOk:() => "Bravo ! L'ours est prêt. Cours maintenant avec " + who() + ' vers la ligne.',
+      i1:() => 'Regarde, ' + who() + " a le ballon ! Trace avec ton doigt une ligne jusqu'à la ligne d'en face.",
+      i2:"Cours avec le ballon jusqu'après la ligne.", i3:"Reste entre les lignes blanches ! Cours jusqu'à la ligne d'en face.",
+      i4:'Le blaireau bloque le chemin ! Touche un copain pour lui donner le ballon.', i5:"Deux blaireaux bloquent le chemin ! Passe vers l'arrière, et encore une fois.",
+      i6:'Attention, le blaireau veut prendre ton ruban ! Cours vers la ligne.', i7:'Contourne le blaireau ! S’il prend ton ruban, on recommence.',
+      i8:() => "Aide un copain ! Mets d'abord l'ours dans le cercle jaune, derrière " + who() + '.',
+      try1:'Essai ! Super !', try2:'Essai ! Tu as bien aplati le ballon !', try3:'Essai ! Bien entre les lignes !', try4:'Essai ! Vous avez marqué ensemble !',
+      try5:'Essai ! Deux passes, super !', try6:'Essai ! Bonne passe après le ruban !', try7:'Essai ! Tu l’as bien contourné !', try8:'Essai ! Ensemble, on est forts !',
+      album:'Regarde tous tes autocollants !', albumOf: k => 'Les autocollants ' + deFr(nameOf(k)) + '.', pause:"C'est l'heure de la pause ! On joue au vrai rugby ?"
+    }
+  },
+  en: {
+    voice: ['en-GB', 'en'],
+    names: {hare:'the hare', dino:'the dino', turtle:'the turtle', kangaroo:'the kangaroo', unicorn:'the unicorn', bear:'the bear', fox:'the fox'},
+    ui: {
+      title:'Rugby Buddies', kit:'Changing room', super:'Great!', newFriend:'New friend!', newKit:'New in the changing room!',
+      tipBtn:'Tip for parents', close:'Close', breakTitle:'Time for a break!', breakText:'Well played. How about some real rugby now?',
+      breakHold:'Parents: hold for 3 seconds to keep playing', parentTitle:'For parents',
+      parentIntro:'Rugby Buddies teaches the first rules of tag rugby: running to the right line, grounding the ball for a try and passing backwards. Play together; ten minutes or so is plenty.',
+      voiceTest:'Test the sound', clubColors:'Club colours', breakToggle: on => 'Break after 10 minutes: ' + (on ? 'on' : 'off'),
+      resetAll:'Clear all stickers', resetSure:'Sure? Tap again to clear', resetDone:'Stickers cleared', back:'Back', language:'Language',
+      stickersOf: k => cap(I18N.en.names[k]) + "'s stickers", game:'Game', home:'Home', again:'Again', next:'Next game', album:'My stickers',
+      pickPlayer:'Pick your player', parentBtn:'For parents: hold for 3 seconds', shirts:'Shirts', extras:'Extras',
+      tryWord:'TRY!', shellWord:'BONK!', hopWord:'HOP!', tagWord:'TAG!',
+      voiceFound: v => 'Voice: ' + v, voiceNone:'No English voice found on this device. The games also work without sound.',
+      soundInfo: (st, sess, sp, list) => 'Sound: ' + (st || 'not started yet') + ' · audio session: ' + (sess || 'not available') + ' · speech: ' + (sp ? 'yes' : 'no') + ' · voices: ' + (list || 'none found')
+    },
+    titles: {1:'Game 1 – Run to the line', 2:'Game 2 – Ground the ball', 3:'Game 3 – Stay on the pitch', 4:'Game 4 – Pass backwards',
+      5:'Game 5 – Two passes', 6:'Game 6 – Tagged? Stop and pass', 7:'Game 7 – Around the defender', 8:'Game 8 – Help a friend'},
+    tips: {
+      1:"Rugby starts with direction: we always run towards the other team's line. Ask her at training which way your team runs.",
+      2:'A try only counts when the ball touches the ground behind the line. Watch at training whether the children really ground the ball.',
+      3:'Running over the touchline means you are out and play stops. Point out the white lines together on the pitch.',
+      4:'In rugby you may only pass backwards or sideways. Practise at home: she runs with the ball, you run diagonally behind her and call for it.',
+      5:"Rugby is teamwork: the ball goes from hand to hand, always backwards. Practise with three: everyone runs diagonally behind whoever has the ball.",
+      6:'In tag rugby, pulling a tag replaces the tackle. A tagged player stops and quickly passes to a teammate. Ask the coach how many steps she may still take.',
+      7:"Don't run into the defender, look for space: a step to the side works better than straight on. Play tag at home with a ball in hand.",
+      8:'Support means running close behind the ball carrier, so they can always pass. Watch at training who is ready behind the ball carrier.'
+    },
+    lines: {
+      pickHare:"This is the hare. He's fast!", pickDino:"This is the pink dino. She's super fast!",
+      pickTurtle:'This is the turtle. Slow, but with a strong shell!', pickKangaroo:'This is the kangaroo. He can jump over a badger!', pickUnicorn:'This is the unicorn. Look at the rainbow!',
+      locked:"Fill a whole sticker sheet first. Then you'll get a new friend!",
+      shell:'Bonk! The shell protects you!', hop:'Hop! Over the badger!',
+      newFriend:() => 'Hooray! A new friend: ' + nameOf(G && G.newFriend) + '!',
+      kit:'The changing room! Pick a shirt for your team.', kitLocked:'Collect more stickers for this one.', kitPick:'Lovely!',
+      hintDraw:() => 'Draw a line from ' + (nameOf(carrierKind()) || who()) + ' to the line over there.',
+      wrong:'Oops, the other way! We run to that line there.', out:'Oops, out of play! Stay on the pitch.',
+      notThere:'Nearly! Draw another line, past the line.', ground:'Ground the ball! Tap the ball.',
+      dragHare:'Give the ball to a friend. Tap a friend.', forward:'Oops! No forward passes. The ball has to go backwards.',
+      backOk:() => 'Well done! A backward pass. Now draw a line for ' + (nameOf(carrierKind()) || who()) + '.',
+      passAgain:'Well done! Now pass backwards once more!',
+      tagged:'Tagged! Stop, and give the ball to a friend behind you.', taggedRetry:'Oops, tagged! Try running around the badger.',
+      supportWrong:() => 'No, behind ' + who() + '! Draw the bear to the yellow circle.',
+      supportOk:() => 'Well done! The bear is ready. Now run with ' + who() + ' to the line.',
+      i1:() => 'Look, ' + who() + ' has the ball! Draw a line with your finger to the line on the other side.',
+      i2:'Run with the ball past the line.', i3:'Stay inside the white lines! Run to the line on the other side.',
+      i4:'The badger is in the way! Tap a friend to give them the ball.', i5:'Two badgers are in the way! Pass backwards, and then once more.',
+      i6:'Watch out, the badger wants your tag! Run to the line.', i7:'Run around the badger! If he takes your tag, we try again.',
+      i8:() => 'Help a friend! First put the bear in the yellow circle, behind ' + who() + '.',
+      try1:'Try! Well done!', try2:'Try! You grounded the ball perfectly!', try3:'Try! Nicely inside the lines!', try4:'Try! You scored together!',
+      try5:'Try! Two passes, brilliant!', try6:'Try! Great pass after the tag!', try7:'Try! You ran right around him!', try8:'Try! Stronger together!',
+      album:'Look at all your stickers!', albumOf: k => cap(nameOf(k)) + "'s stickers.", pause:'Time for a break! How about some real rugby?'
+    }
+  }
 };
+const LANGS = ['nl', 'fr', 'en'];
+function lang(){
+  const s = store.get('lang', null);
+  if (LANGS.includes(s)) return s;
+  const n = (navigator.language || 'nl').slice(0, 2).toLowerCase();
+  return LANGS.includes(n) ? n : 'nl';
+}
+const T = () => I18N[lang()];
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const deFr = n => !n ? '' : n.startsWith('le ') ? 'du ' + n.slice(3) : n.startsWith('les ') ? 'des ' + n.slice(4) : 'de ' + n;
+function tr(key, ...a){ const v = T().ui[key] !== undefined ? T().ui[key] : I18N.nl.ui[key]; return typeof v === 'function' ? v(...a) : v; }
+const nameOf = k => (k && T().names[k]) || '';
+const carrierKind = () => (typeof G !== 'undefined' && G && G.carrier) ? G.carrier.kind : null;
+
+// ============================================================ voice + sound
+
 let voice = null;
 function pickVoice(){
   const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-  voice = vs.find(v => /^nl[-_]BE/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null;
+  const [pref, base] = T().voice, norm = l => l.replace('_', '-').toLowerCase();
+  voice = vs.find(v => norm(v.lang) === pref.toLowerCase()) || vs.find(v => norm(v.lang).startsWith(base)) || null;
   const info = $('#voiceInfo');
-  if (info) info.textContent = voice ? 'Stem: ' + voice.name + ' (' + voice.lang + ')' : 'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.';
+  if (info) info.textContent = voice ? tr('voiceFound', voice.name + ' (' + voice.lang + ')') : tr('voiceNone');
 }
 if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 // iPad: keep a reference to the utterance (Safari drops unreferenced ones) and never
@@ -257,7 +396,7 @@ if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pick
 let utt = null, sayTimer = 0;
 function speakNow(text){
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = voice ? voice.lang : 'nl-BE';
+  u.lang = voice ? voice.lang : T().voice[0];
   if (voice) u.voice = voice;
   u.rate = 0.92; u.pitch = 1.1; u.volume = 1;
   utt = u;
@@ -265,7 +404,7 @@ function speakNow(text){
   speechSynthesis.speak(u);
 }
 function say(key){
-  const L = LINES[key], text = typeof L === 'function' ? L() : (L || key);
+  const L = T().lines[key] !== undefined ? T().lines[key] : I18N.nl.lines[key], text = typeof L === 'function' ? L() : (L || key);
   if (!window.speechSynthesis) return;
   try{
     clearTimeout(sayTimer);
@@ -434,14 +573,14 @@ const NEXT = {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: null};
 const CHARS = ['hare', 'dino', 'turtle', 'kangaroo', 'unicorn'];
 const UNLOCK = {turtle: 1, kangaroo: 2, unicorn: 3}; // number of full sticker sheets needed
 const SPEED = {hare: 10, dino: 18, turtle: 7, kangaroo: 13, unicorn: 12, bear: 10, fox: 10};
-const WHO = {hare: 'de haas', dino: 'de dino', turtle: 'de schildpad', kangaroo: 'de kangoeroe', unicorn: 'de eenhoorn'};
-const NAMES = Object.assign({bear: 'de beer', fox: 'de vos'}, WHO);
+const WHO = new Proxy({}, {get: (o, k) => T().names[k]});
+const NAMES = WHO;
 const fullSheets = () => CHARS.filter(k => sheet(k).length >= 8).length;
 const isUnlocked = k => !UNLOCK[k] || fullSheets() >= UNLOCK[k];
 const unlockedChars = () => CHARS.filter(isUnlocked);
 const totalStickers = () => CHARS.reduce((n, k) => n + sheet(k).length, 0);
 const runner = () => { const k = store.get('runner', 'hare'); return CHARS.includes(k) && isUnlocked(k) ? k : 'hare'; };
-const who = () => WHO[runner()];
+const who = () => nameOf(runner());
 const STICKER_BG = {1:'#9fd3ff', 2:'#ffd23f', 3:'#ffb4a8', 4:'#7cd18d', 5:'#c9a7ff', 6:'#ffc2e2', 7:'#9ee6d2', 8:'#ffcf99'};
 
 // one sticker sheet per player
@@ -513,8 +652,19 @@ function renderWhoRow(box, list, selected, onPick){
   box.innerHTML = list.map(k => `<button class="who${isUnlocked(k) ? '' : ' locked'}${k === selected ? ' on' : ''}" data-who="${k}" role="radio" aria-checked="${k === selected}" aria-label="${WHO[k]}"><canvas width="200" height="200"></canvas>${isUnlocked(k) ? '' : '<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#1d2b3a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1d2b3a" stroke-width="2.4"/></svg></span>'}</button>`).join('');
   box.querySelectorAll('.who').forEach(b => { drawWho(b); b.addEventListener('click', () => { audio(); pop(); onPick(b.dataset.who); }); });
 }
+function applyLang(){
+  document.documentElement.lang = lang();
+  document.title = tr('title');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = tr(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', tr(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('dark', b.dataset.lang === lang()));
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  pop(); store.set('lang', b.dataset.lang); applyLang(); pickVoice(); renderParent(); unlockAudio(); say('kitPick');
+}));
 function refreshHome(){
   const got = sheet(runner()), r = runner();
+  document.querySelectorAll('.level').forEach(b => b.setAttribute('aria-label', tr('game') + ' ' + b.dataset.level));
   renderWhoRow($('#homeWho'), CHARS, r, k => { if (!isUnlocked(k)){ say('locked'); return; } store.set('runner', k); refreshHome(); say(PICK_LINE[k]); });
   document.querySelectorAll('.level').forEach(b => { const l = +b.dataset.level; drawLevelIcon(b.querySelector('canvas'), l); b.querySelector('.done').classList.toggle('on', got.includes(l)); });
 }
@@ -524,8 +674,8 @@ $('#albumBtn').addEventListener('click', () => { pop(); albumWho = runner(); sho
 
 let albumWho = 'hare';
 function renderAlbum(){
-  renderWhoRow($('#albumWho'), unlockedChars(), albumWho, k => { albumWho = k; renderAlbum(); say('Stickers van ' + WHO[k] + '.'); });
-  $('#albumTitle').textContent = 'Stickers van ' + WHO[albumWho];
+  renderWhoRow($('#albumWho'), unlockedChars(), albumWho, k => { albumWho = k; renderAlbum(); say(T().lines.albumOf(k)); });
+  $('#albumTitle').textContent = tr('stickersOf', albumWho);
   const got = sheet(albumWho), box = $('#stickers');
   box.innerHTML = '';
   LEVEL_IDS.forEach(l => {
@@ -552,39 +702,26 @@ function holdGate(btn, ring, onDone){
 }
 holdGate($('#parentBtn'), $('#parentRing'), () => show('parent'));
 
-const TITLES = {1:'Spel 1 – Loop naar de lijn', 2:'Spel 2 – Leg de bal neer', 3:'Spel 3 – Blijf op het veld', 4:'Spel 4 – Pas naar achter',
-  5:'Spel 5 – Twee keer passen', 6:'Spel 6 – Getagd? Stop en pas', 7:'Spel 7 – Rond de verdediger', 8:'Spel 8 – Help een vriendje'};
-const TIPS = {
-  1:'Rugby begint met de richting: we lopen altijd naar de lijn van de tegenstander. Vraag op training eens naar welke kant jullie lopen.',
-  2:'Een try telt pas als de bal de grond raakt achter de lijn. Kijk op training of de kinderen de bal echt neerleggen.',
-  3:'Wie over de zijlijn loopt, is uit en het spel stopt. Wijs op het veld eens samen de witte lijnen aan.',
-  4:'In rugby mag je alleen naar achter of opzij passen. Oefen thuis: zij loopt met de bal, jij loopt schuin achter haar en vraagt de bal.',
-  5:'Rugby is samenspel: de bal gaat van hand tot hand, telkens naar achter. Oefen met drie: iedereen loopt schuin achter wie de bal heeft.',
-  6:'Bij tagrugby is een lintje trekken de tackle. Wie getagd wordt, stopt en geeft de bal snel aan een ploegmaat. Vraag de coach hoeveel stappen ze nog mag zetten.',
-  7:'Niet tegen de verdediger aan lopen, maar de ruimte zoeken: een stapje opzij werkt beter dan rechtdoor. Speel thuis tikkertje met een bal in de hand.',
-  8:'Steun betekent: dicht achter wie de bal heeft lopen, zodat die altijd kan passen. Kijk op training wie er achter de balhouder klaarstaat.'
-};
+const TITLES = new Proxy({}, {get: (o, k) => T().titles[k]});
+const TIPS = new Proxy({}, {get: (o, k) => T().tips[k]});
 let resetArmed = false;
 function renderParent(){
   $('#tipList').innerHTML = LEVEL_IDS.map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
-  $('#breakToggle').textContent = 'Pauze na 10 minuten: ' + (store.get('breakOn', true) ? 'aan' : 'uit');
-  resetArmed = false; $('#resetBtn').textContent = 'Alle stickers wissen';
+  $('#breakToggle').textContent = tr('breakToggle', store.get('breakOn', true));
+  resetArmed = false; $('#resetBtn').textContent = tr('resetAll');
   const cc = clubColors(); $('#club1').value = cc[0]; $('#club2').value = cc[1];
   pickVoice(); soundInfo();
 }
 $('#voiceTest').addEventListener('click', () => { unlockAudio(); chime(); setTimeout(() => say('try1'), 700); setTimeout(soundInfo, 1500); });
 function soundInfo(){
   const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-  const nl = vs.filter(v => /^nl/i.test(v.lang)).map(v => v.name + ' (' + v.lang + ')');
-  $('#voiceInfo').textContent = 'Geluid: ' + (actx ? actx.state : 'nog niet gestart') +
-    ' · audiosessie: ' + (navigator.audioSession ? navigator.audioSession.type : 'niet beschikbaar') +
-    ' · spraak: ' + (window.speechSynthesis ? 'ja' : 'nee') +
-    ' · Nederlandse stemmen: ' + (nl.length ? nl.join(', ') : 'geen gevonden');
+  const base = T().voice[1], list = vs.filter(v => v.lang.toLowerCase().startsWith(base)).map(v => v.name + ' (' + v.lang + ')').join(', ');
+  $('#voiceInfo').textContent = tr('soundInfo', actx && actx.state, navigator.audioSession && navigator.audioSession.type, !!window.speechSynthesis, list);
 }
 $('#breakToggle').addEventListener('click', () => { store.set('breakOn', !store.get('breakOn', true)); renderParent(); });
 $('#resetBtn').addEventListener('click', () => {
-  if (!resetArmed){ resetArmed = true; $('#resetBtn').textContent = 'Zeker? Tik nog eens om te wissen'; return; }
-  CHARS.forEach(k => store.set('stickers.' + k, [])); resetArmed = false; $('#resetBtn').textContent = 'Stickers gewist';
+  if (!resetArmed){ resetArmed = true; $('#resetBtn').textContent = tr('resetSure'); return; }
+  CHARS.forEach(k => store.set('stickers.' + k, [])); resetArmed = false; $('#resetBtn').textContent = tr('resetDone');
 });
 
 // ============================================================ changing room
@@ -779,10 +916,10 @@ function carrierCheck(p){
   for (const b of G.players) if (b.opp && (b.chase || b.guard) && Math.hypot(b.x - p.x, b.y - p.y) < 2.4){
     if (p.kind === 'turtle' && !G.shellUsed){ // the shell blocks the first tag: the badger bounces off
       G.shellUsed = true; G.safeUntil = G.t + 1; const d = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.x += (b.x - p.x) / d * 5; b.y = Math.max(2, Math.min(FH - 2, b.y + (b.y - p.y) / d * 5));
-      G.fx = {text: 'KLOENK!', x: p.x, y: p.y, t: G.t}; pop(); say('shell'); return false;
+      G.fx = {text: tr('shellWord'), x: p.x, y: p.y, t: G.t}; pop(); say('shell'); return false;
     }
     if (p.kind === 'kangaroo' && !G.hopUsed){ // one hop over a defender
-      G.hopUsed = true; G.safeUntil = G.t + 0.8; G.hopAt = G.t; G.fx = {text: 'HOP!', x: p.x, y: p.y, t: G.t}; pop(); say('hop'); return false;
+      G.hopUsed = true; G.safeUntil = G.t + 0.8; G.hopAt = G.t; G.fx = {text: tr('hopWord'), x: p.x, y: p.y, t: G.t}; pop(); say('hop'); return false;
     }
     tag(b); return true;
   }
@@ -901,7 +1038,7 @@ function render(){
   if (G.ribbonFx){
     const R = G.ribbonFx, k = Math.min(1, R.t / 0.5), x = R.x0 + (R.b.x + 1 - R.x0) * k, y = R.y0 + (R.b.y - 1.5 - R.y0) * k - Math.sin(k * Math.PI) * 2;
     ribbon(ctx, x, y, 0.9, k * 5);
-    if (k < 1 || R.t < 1.6){ ctx.save(); ctx.font = 'bold 2.6px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1d2b3a'; ctx.lineWidth = 0.4; ctx.strokeText('TAG!', R.b.x, R.b.y - 4.2); ctx.fillText('TAG!', R.b.x, R.b.y - 4.2); ctx.restore(); }
+    if (k < 1 || R.t < 1.6){ ctx.save(); ctx.font = 'bold 2.6px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1d2b3a'; ctx.lineWidth = 0.4; ctx.strokeText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.fillText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.restore(); }
   }
   if (G.fx && G.t - G.fx.t < 1.4){ const f = G.fx, up = (G.t - f.t) * 2; ctx.save(); ctx.font = 'bold 2.8px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 0.45; ctx.strokeStyle = '#1d2b3a'; ctx.fillStyle = '#ffd23f'; ctx.strokeText(f.text, f.x, f.y - 4.5 - up); ctx.fillText(f.text, f.x, f.y - 4.5 - up); ctx.restore(); }
   drawBall(ctx, G.ball.x, G.ball.y, G.ball.state === 'grounded' ? 1.1 : 0.95, G.ball.rot || 0.5);
@@ -930,7 +1067,7 @@ function render(){
     const k = Math.min(1, G.stateT * 3);
     ctx.save(); ctx.translate(view.w / 2, view.h * 0.42); ctx.scale(0.4 + 0.6 * k, 0.4 + 0.6 * k);
     ctx.font = `900 ${Math.round(view.h * 0.16)}px "Avenir Next","Nunito",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-    ctx.lineWidth = 14; ctx.strokeStyle = '#1d2b3a'; ctx.strokeText('TRY!', 0, 0); ctx.fillStyle = '#ffd23f'; ctx.fillText('TRY!', 0, 0); ctx.restore();
+    ctx.lineWidth = 14; ctx.strokeStyle = '#1d2b3a'; ctx.strokeText(tr('tryWord'), 0, 0); ctx.fillStyle = '#ffd23f'; ctx.fillText(tr('tryWord'), 0, 0); ctx.restore();
   }
 }
 
@@ -972,6 +1109,7 @@ holdGate($('#breakHold'), null, () => {
 const today = new Date().toDateString();
 if (store.get('playDay', '') !== today){ store.set('playDay', today); playMs = 0; store.set('playMs', 0); }
 
+applyLang();
 refreshHome();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__rv = { get G(){ return G; }, W2S, startLevel, show, drawLevelIcon };
