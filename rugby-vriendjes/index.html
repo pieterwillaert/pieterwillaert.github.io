@@ -36,7 +36,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 #home{flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;background:radial-gradient(circle at 50% 20%,#7cd18d,#2f8f46 70%)}
 #home h1{margin:0;font-size:clamp(40px,7vw,76px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.25);letter-spacing:.5px}
 .levels{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
-.level{width:clamp(180px,24vw,260px);height:clamp(180px,24vw,260px);border-radius:40px;background:#fff;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.2);padding:0}
+.level{width:clamp(170px,19vw,240px);height:clamp(170px,19vw,240px);border-radius:40px;background:#fff;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.2);padding:0}
 .level:active{transform:translateY(8px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .level canvas{width:100%;height:100%;display:block;border-radius:40px}
 .level .done{position:absolute;right:-10px;top:-10px;width:64px;height:64px;border-radius:50%;background:var(--sun);display:none;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
@@ -63,6 +63,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     <button class="level" data-level="1" aria-label="Spel 1: loop naar de lijn"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
     <button class="level" data-level="2" aria-label="Spel 2: leg de bal neer"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
     <button class="level" data-level="4" aria-label="Spel 3: pas naar achter"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
+    <button class="level" data-level="8" aria-label="Spel 4: twee keer passen"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
   </div>
   <div class="homeRow">
     <button id="albumBtn" class="big" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
@@ -114,7 +115,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     <p>Rugby Vriendjes leert de eerste regels van tagrugby: naar de juiste lijn lopen, de bal neerleggen voor een try en naar achter passen. Speel samen, een tiental minuten is genoeg.</p>
     <div id="tipList"></div>
     <div class="pbtns">
-      <button class="pbtn" id="voiceTest">Test de stem</button>
+      <button class="pbtn" id="voiceTest">Test het geluid</button>
       <button class="pbtn" id="breakToggle">Pauze na 10 minuten: aan</button>
       <button class="pbtn warn" id="resetBtn">Stickers wissen</button>
       <button class="pbtn dark" data-go="home">Terug</button>
@@ -173,7 +174,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 const LINES = {
   welcome:'Hallo! Kies een spelletje.',
   i1:() => 'Kijk, ' + WHO[runner()] + ' heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
-  hintDraw:() => G && G.carrier && G.carrier.kind === 'bear' ? 'Teken een lijn, van de beer naar de lijn daar.' : 'Teken een lijn, van ' + WHO[runner()] + ' naar de lijn daar.',
+  hintDraw:() => 'Teken een lijn, van ' + (NAMES[G && G.carrier && G.carrier.kind] || WHO[runner()]) + ' naar de lijn daar.',
   pickDino:'Dit is de roze dino. Zij loopt supersnel!',
   pickHare:'Dit is de haas. Hij loopt snel!',
   wrong:'Oei, de andere kant! We lopen naar die lijn daar.',
@@ -186,7 +187,10 @@ const LINES = {
   i4:'De das staat in de weg! Tik op een vriendje om de bal te geven.',
   dragHare:'Geef de bal aan een vriendje. Tik op een vriendje.',
   forward:'Oei! Niet naar voren passen. De bal moet naar achter.',
-  backOk:'Goed zo! Naar achter gepast. Teken nu een lijn voor de beer.',
+  backOk:() => 'Goed zo! Naar achter gepast. Teken nu een lijn voor ' + (NAMES[G && G.carrier && G.carrier.kind] || 'je vriendje') + '.',
+  i8:'Twee dassen staan in de weg! Pas naar achter, en dan nog een keer.',
+  passAgain:'Goed zo! Nu nog een keer naar achter passen!',
+  try8:'Try! Twee keer gepast, super!',
   try4:'Try! Jullie hebben samen gescoord!',
   album:'Kijk, al je stickers!',
   pause:'Tijd voor een pauze! Nu echt rugby spelen?'
@@ -199,24 +203,47 @@ function pickVoice(){
   if (info) info.textContent = voice ? 'Stem: ' + voice.name + ' (' + voice.lang + ')' : 'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.';
 }
 if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// iPad: keep a reference to the utterance (Safari drops unreferenced ones) and never
+// cancel() right before speak() when nothing is playing (Safari then stays silent).
+let utt = null, sayTimer = 0;
+function speakNow(text){
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = voice ? voice.lang : 'nl-BE';
+  if (voice) u.voice = voice;
+  u.rate = 0.92; u.pitch = 1.1; u.volume = 1;
+  utt = u;
+  try{ speechSynthesis.resume(); }catch(e){}
+  speechSynthesis.speak(u);
+}
 function say(key){
   const L = LINES[key], text = typeof L === 'function' ? L() : (L || key);
   if (!window.speechSynthesis) return;
   try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = voice ? voice.lang : 'nl-BE';
-    if (voice) u.voice = voice;
-    u.rate = 0.92; u.pitch = 1.1;
-    speechSynthesis.speak(u);
+    clearTimeout(sayTimer);
+    if (speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); sayTimer = setTimeout(() => speakNow(text), 120); }
+    else speakNow(text);
   }catch(e){}
 }
-let actx = null;
+let actx = null, unlocked = false;
 function audio(){
   if (!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
-  if (actx.state === 'suspended') actx.resume();
+  if (actx.state !== 'running'){ try{ actx.resume(); }catch(e){} }
   return actx;
 }
+// Unlock sound on the first real tap. iPad needs: the playback audio session (so the
+// silent switch / silent mode doesn't mute the game), a sound started inside the tap,
+// and a first utterance started inside the tap.
+function unlockAudio(){
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  const a = audio();
+  if (a){ try{ const b = a.createBuffer(1, 1, 22050), src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start(0); }catch(e){} }
+  if (!unlocked && window.speechSynthesis){
+    unlocked = true;
+    try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; utt = u; speechSynthesis.speak(u); }catch(e){}
+  }
+}
+['touchend', 'click', 'pointerup', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, {capture: true, passive: true}));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running'){ try{ actx.resume(); }catch(e){} } });
 function whistle(){
   const a = audio(); if (!a) return;
   const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
@@ -306,13 +333,14 @@ function drawStar(c, x, y, r, fill){
   for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
   c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = r * 0.12; c.strokeStyle = '#fff'; c.stroke(); c.restore();
 }
-const STICKERS = { 1:{animal:'runner', bg:'#9fd3ff'}, 2:{animal:'runner', bg:'#ffd23f', ball:true}, 4:{animal:'bear', bg:'#7cd18d', friend:'runner'} };
+const STICKERS = { 1:{animal:'runner', bg:'#9fd3ff'}, 2:{animal:'runner', bg:'#ffd23f', ball:true}, 4:{animal:'bear', bg:'#7cd18d', friend:'runner'}, 8:{animal:'fox', bg:'#c9a7ff', friend:'runner', third:'bear'} };
 const pickKind = k => k === 'runner' ? runner() : k;
 function drawSticker(cv, lvl){
   const c = cv.getContext('2d'), w = cv.width, S = STICKERS[lvl];
   c.clearRect(0, 0, w, w);
   c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, w / 2, w / 2, 0, Math.PI * 2); c.fill();
   c.fillStyle = S.bg; c.beginPath(); c.arc(w / 2, w / 2, w * 0.45, 0, Math.PI * 2); c.fill();
+  if (S.third){ drawAnimal(c, pickKind(S.friend), w * 0.3, w * 0.42, w * 0.13); drawAnimal(c, S.third, w * 0.5, w * 0.62, w * 0.13); drawAnimal(c, S.animal, w * 0.7, w * 0.42, w * 0.13); drawStar(c, w * 0.82, w * 0.18, w * 0.12, '#ffb703'); drawStar(c, w * 0.18, w * 0.8, w * 0.09, '#ffb703'); return; }
   if (S.friend) drawAnimal(c, pickKind(S.friend), w * 0.33, w * 0.58, w * 0.16);
   drawAnimal(c, pickKind(S.animal), S.friend ? w * 0.6 : w / 2, w * 0.56, w * 0.21);
   if (S.ball) drawBall(c, w * 0.72, w * 0.76, w * 0.1, -0.3);
@@ -332,6 +360,13 @@ function drawLevelIcon(cv, lvl){
     drawAnimal(c, runner(), w * 0.55, w * 0.55, w * 0.15);
     drawBall(c, w * 0.88, w * 0.68, w * 0.08, 0.3);
     c.font = (w * 0.24) + 'px system-ui'; c.textAlign = 'center'; c.fillText('\u{1F446}', w * 0.88, w * 0.98);
+  } else if (lvl === 8){
+    c.strokeStyle = '#fff'; c.lineWidth = 6; c.setLineDash([9, 9]);
+    c.beginPath(); c.moveTo(w * 0.6, w * 0.3); c.quadraticCurveTo(w * 0.45, w * 0.32, w * 0.42, w * 0.47); c.stroke();
+    c.beginPath(); c.moveTo(w * 0.36, w * 0.56); c.quadraticCurveTo(w * 0.22, w * 0.6, w * 0.2, w * 0.72); c.stroke(); c.setLineDash([]);
+    drawAnimal(c, runner(), w * 0.66, w * 0.26, w * 0.1);
+    drawAnimal(c, 'bear', w * 0.42, w * 0.52, w * 0.1);
+    drawAnimal(c, 'fox', w * 0.2, w * 0.8, w * 0.1);
   } else {
     drawAnimal(c, 'bear', w * 0.25, w * 0.72, w * 0.13);
     drawAnimal(c, runner(), w * 0.5, w * 0.38, w * 0.13);
@@ -371,7 +406,7 @@ let welcomed = false;
 document.addEventListener('pointerdown', () => { audio(); if (!welcomed && screen === 'home'){ welcomed = true; } }, {once:false});
 $('#albumBtn').addEventListener('click', () => { pop(); show('album'); say('album'); });
 
-const ALBUM_ORDER = [1, 2, 4, 3, 5, 6, 7];
+const ALBUM_ORDER = [1, 2, 4, 8, 3, 5, 6, 7];
 function renderAlbum(){
   const got = stickers(), box = $('#stickers');
   box.innerHTML = '';
@@ -402,17 +437,26 @@ holdGate($('#parentBtn'), $('#parentRing'), () => show('parent'));
 const TIPS = {
   1:'Rugby begint met de richting: we lopen altijd naar de lijn van de tegenstander. Vraag op training eens naar welke kant jullie lopen.',
   2:'Een try telt pas als de bal de grond raakt achter de lijn. Kijk op training of de kinderen de bal echt neerleggen.',
-  4:'In rugby mag je alleen naar achter of opzij passen. Oefen thuis: zij loopt met de bal, jij loopt schuin achter haar en vraagt de bal.'
+  4:'In rugby mag je alleen naar achter of opzij passen. Oefen thuis: zij loopt met de bal, jij loopt schuin achter haar en vraagt de bal.',
+  8:'Rugby is samenspel: de bal gaat van hand tot hand, telkens naar achter. Oefen met drie: iedereen loopt schuin achter wie de bal heeft.'
 };
-const TITLES = {1:'Spel 1 – Loop naar de lijn', 2:'Spel 2 – Leg de bal neer', 4:'Spel 3 – Pas naar achter'};
+const TITLES = {1:'Spel 1 – Loop naar de lijn', 2:'Spel 2 – Leg de bal neer', 4:'Spel 3 – Pas naar achter', 8:'Spel 4 – Twee keer passen'};
 let resetArmed = false;
 function renderParent(){
-  $('#tipList').innerHTML = [1, 2, 4].map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
+  $('#tipList').innerHTML = [1, 2, 4, 8].map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
   $('#breakToggle').textContent = 'Pauze na 10 minuten: ' + (store.get('breakOn', true) ? 'aan' : 'uit');
   resetArmed = false; $('#resetBtn').textContent = 'Stickers wissen';
-  pickVoice();
+  pickVoice(); soundInfo();
 }
-$('#voiceTest').addEventListener('click', () => say('try1'));
+$('#voiceTest').addEventListener('click', () => { unlockAudio(); chime(); setTimeout(() => say('try1'), 700); setTimeout(soundInfo, 1500); });
+function soundInfo(){
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  const nl = vs.filter(v => /^nl/i.test(v.lang)).map(v => v.name + ' (' + v.lang + ')');
+  $('#voiceInfo').textContent = 'Geluid: ' + (actx ? actx.state : 'nog niet gestart') +
+    ' \u00b7 audiosessie: ' + (navigator.audioSession ? navigator.audioSession.type : 'niet beschikbaar') +
+    ' \u00b7 spraak: ' + (window.speechSynthesis ? 'ja' : 'nee') +
+    ' \u00b7 Nederlandse stemmen: ' + (nl.length ? nl.join(', ') : 'geen gevonden');
+}
 $('#breakToggle').addEventListener('click', () => { store.set('breakOn', !store.get('breakOn', true)); renderParent(); });
 $('#resetBtn').addEventListener('click', () => {
   if (!resetArmed){ resetArmed = true; $('#resetBtn').textContent = 'Zeker? Tik nog eens om te wissen'; return; }
@@ -445,11 +489,16 @@ const LEVELS = {
   4: { intro:'i4', setup(g){
         const hare = makePlayer(runner(), 26, 18), bear = makePlayer('bear', 20, 26), fox = makePlayer('fox', 35, 10), badger = makePlayer('badger', 31.5, 18);
         badger.opp = true; badger.face = -1;
-        g.players = [hare, bear, fox, badger]; g.carrier = hare; g.passer = hare; g.passLevel = true; g.needGround = true; g.arrow = false; } }
+        g.players = [hare, bear, fox, badger]; g.carrier = hare; g.passer = hare; g.passLevel = true; g.needGround = true; g.arrow = false; } },
+  8: { intro:'i8', setup(g){
+        const run = makePlayer(runner(), 30, 15), bear = makePlayer('bear', 24, 23), fox = makePlayer('fox', 17, 30), b1 = makePlayer('badger', 35.5, 15), b2 = makePlayer('badger', 29.5, 23);
+        b1.opp = b2.opp = true; b1.face = b2.face = -1;
+        g.players = [run, bear, fox, b1, b2]; g.carrier = run; g.passer = run; g.passLevel = true; g.passesNeeded = 2; g.needGround = true; g.arrow = false; } }
 };
-const NEXT = {1: 2, 2: 4, 4: null};
+const NEXT = {1: 2, 2: 4, 4: 8, 8: null};
 const SPEED = {hare: 10, dino: 18, bear: 10, fox: 10};
 const WHO = {hare: 'de haas', dino: 'de dino'};
+const NAMES = {hare: 'de haas', dino: 'de dino', bear: 'de beer', fox: 'de vos'};
 const runner = () => store.get('runner', 'hare') === 'dino' ? 'dino' : 'hare';
 
 function startLevel(lvl){
@@ -541,7 +590,7 @@ function groundBall(){
 }
 function celebrate(){
   G.state = 'scored'; G.stateT = 0;
-  chime(); say(G.lvl === 1 ? 'try1' : G.lvl === 2 ? 'try2' : 'try4');
+  chime(); say({1:'try1', 2:'try2', 4:'try4', 8:'try8'}[G.lvl]);
   for (let i = 0; i < 90; i++) G.confetti.push({x: G.ball.x + (Math.random() - 0.5) * 6, y: G.ball.y - 2, vx: (Math.random() - 0.5) * 18, vy: -Math.random() * 18 - 6, c: ['#ffd23f', '#e2463f', '#2d6cdf', '#ffffff', '#7cd18d'][i % 5], r: Math.random() * 6.28});
   const got = stickers(); if (!got.includes(G.lvl)){ got.push(G.lvl); store.set('stickers', got); }
   G.newSticker = true;
@@ -583,7 +632,11 @@ function update(dt){
     G.ball.x = P.from[0] + (tx - P.from[0]) * k; G.ball.y = P.from[1] + (ty - P.from[1]) * k - Math.sin(k * Math.PI) * 3; G.ball.rot = k * 9;
     if (k >= 1){
       if (P.forward){ stopPlay('forward', [P.to.x, P.to.y]); G.marker.back = [G.carrier.x, G.carrier.y]; }
-      else { G.carrier = P.to; G.ball.state = 'held'; G.state = 'plan'; G.arrow = true; chime(); say('backOk'); }
+      else {
+        G.carrier = P.to; G.ball.state = 'held'; G.state = 'plan'; G.passCount = (G.passCount || 0) + 1; chime();
+        if (G.passCount < (G.passesNeeded || 1)){ G.passer = P.to; G.arrow = false; say('passAgain'); }
+        else { G.arrow = true; say('backOk'); }
+      }
     }
   }
   if (G.state === 'stopped' && G.stateT > 2.6) resetLevel();
@@ -591,7 +644,7 @@ function update(dt){
   if (G.ball.state === 'held'){ G.ball.x = G.carrier.x + 1.4 * G.carrier.face; G.ball.y = G.carrier.y + 0.6 + G.carrier.bob; G.ball.rot = 0.5 * G.carrier.face; }
   for (const f of G.confetti){ f.vy += 30 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.r += dt * 6; }
   // gentle reminder when nothing happens
-  if (G.state === 'plan' && performance.now() - G.idleSince > 9000){ G.idleSince = performance.now(); G.arrow = true; G.flashArrow = performance.now(); say(G.passLevel && G.carrier === G.passer ? 'i4' : 'hintDraw'); }
+  if (G.state === 'plan' && performance.now() - G.idleSince > 9000){ G.idleSince = performance.now(); G.arrow = true; G.flashArrow = performance.now(); say(G.passLevel && G.carrier === G.passer ? LEVELS[G.lvl].intro : 'hintDraw'); }
   if (screen === 'game'){ playMs += dt * 1000; }
 }
 
