@@ -33,7 +33,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 <body>
 
 <style>
-#home{flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:radial-gradient(circle at 50% 20%,#7cd18d,#2f8f46 70%)}
+#home{flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;background:radial-gradient(circle at 50% 20%,#7cd18d,#2f8f46 70%)}
 #home h1{margin:0;font-size:clamp(40px,7vw,76px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.25);letter-spacing:.5px}
 .levels{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
 .level{width:clamp(180px,24vw,260px);height:clamp(180px,24vw,260px);border-radius:40px;background:#fff;position:relative;box-shadow:0 10px 0 rgba(0,0,0,.2);padding:0}
@@ -44,12 +44,21 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .level .done svg{width:40px;height:40px}
 .homeRow{display:flex;gap:24px}
 #albumBtn{background:#ffe7a3}
+.pick{display:flex;gap:28px}
+.who{width:clamp(104px,11vw,130px);height:clamp(104px,11vw,130px);border-radius:50%;background:rgba(255,255,255,.35);padding:6px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.who canvas{width:100%;height:100%;display:block}
+.who.on{background:#fff;outline:7px solid var(--sun);outline-offset:0}
+.who:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 #parentBtn{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
 #parentBtn svg{width:40px;height:40px}
 #parentBtn .ring{position:absolute;inset:0;width:72px;height:72px;transform:rotate(-90deg)}
 </style>
 <section id="home" class="screen show">
   <h1>Rugby Vriendjes</h1>
+  <div class="pick" role="radiogroup" aria-label="Kies je speler">
+    <button class="who" data-who="hare" role="radio" aria-label="De haas"><canvas width="200" height="200"></canvas></button>
+    <button class="who" data-who="dino" role="radio" aria-label="De roze dino"><canvas width="200" height="200"></canvas></button>
+  </div>
   <div class="levels">
     <button class="level" data-level="1" aria-label="Spel 1: loop naar de lijn"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
     <button class="level" data-level="2" aria-label="Spel 2: leg de bal neer"><canvas width="260" height="260"></canvas><span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span></button>
@@ -163,8 +172,10 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 // ============================================================ voice + sound
 const LINES = {
   welcome:'Hallo! Kies een spelletje.',
-  i1:'Kijk, de haas heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
-  hintDraw:'Teken een lijn, van de haas naar de lijn daar.',
+  i1:() => 'Kijk, ' + WHO[runner()] + ' heeft de bal! Teken met je vinger een lijn naar de lijn aan de overkant.',
+  hintDraw:() => G && G.carrier && G.carrier.kind === 'bear' ? 'Teken een lijn, van de beer naar de lijn daar.' : 'Teken een lijn, van ' + WHO[runner()] + ' naar de lijn daar.',
+  pickDino:'Dit is de roze dino. Zij loopt supersnel!',
+  pickHare:'Dit is de haas. Hij loopt snel!',
   wrong:'Oei, de andere kant! We lopen naar die lijn daar.',
   out:'Oei, buiten de lijn! Blijf op het veld.',
   notThere:'Bijna! Teken nog een lijn, tot achter de lijn.',
@@ -189,7 +200,7 @@ function pickVoice(){
 }
 if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function say(key){
-  const text = LINES[key] || key;
+  const L = LINES[key], text = typeof L === 'function' ? L() : (L || key);
   if (!window.speechSynthesis) return;
   try{
     speechSynthesis.cancel();
@@ -236,6 +247,7 @@ const ANIMALS = {
   hare:  {head:'#ead7b7', ear:'#ead7b7', inner:'#f6b6c2', shirt:'#2d6cdf', hoop:'#ffffff', name:'haas'},
   bear:  {head:'#9a6233', ear:'#9a6233', inner:'#c98c58', shirt:'#2d6cdf', hoop:'#ffffff', name:'beer'},
   fox:   {head:'#ef7a2f', ear:'#ef7a2f', inner:'#2a1a10', shirt:'#2d6cdf', hoop:'#ffffff', name:'vos'},
+  dino:  {head:'#ff8fc8', ear:'#c2448a', inner:'#c2448a', shirt:'#2d6cdf', hoop:'#ffffff', name:'dino'},
   badger:{head:'#9aa3ab', ear:'#3a3f45', inner:'#3a3f45', shirt:'#e2463f', hoop:'#ffd23f', name:'das'}
 };
 function drawAnimal(c, kind, x, y, r, o = {}){
@@ -249,6 +261,8 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   c.fillStyle = kind === 'badger' ? '#ffd23f' : '#ffd23f';
   c.save(); c.rotate(0.35); c.fillRect(-r * 1.05, r * 0.35, r * 0.25, r * 0.75); c.restore();
   c.save(); c.rotate(-0.35); c.fillRect(r * 0.8, r * 0.35, r * 0.25, r * 0.75); c.restore();
+  // dino tail
+  if (kind === 'dino'){ c.fillStyle = A.head; c.beginPath(); c.moveTo(-r * 0.55, r * 0.55); c.quadraticCurveTo(-r * 1.25, r * 0.7, -r * 1.55, r * 0.15); c.quadraticCurveTo(-r * 1.1, r * 0.95, -r * 0.4, r * 0.95); c.closePath(); c.fill(); c.fillStyle = A.ear; for (const t of [0.35, 0.65]){ const tx = -r * (0.6 + t * 0.8), ty = r * (0.62 - t * 0.25); c.beginPath(); c.moveTo(tx - r * 0.1, ty); c.lineTo(tx, ty - r * 0.22); c.lineTo(tx + r * 0.1, ty); c.fill(); } }
   // body / shirt
   c.fillStyle = A.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * 0.9, r * 0.72, 0, 0, Math.PI * 2); c.fill();
   c.fillStyle = A.hoop; c.fillRect(-r * 0.86, r * 0.32, r * 1.72, r * 0.22);
@@ -256,6 +270,9 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   c.fillStyle = A.ear;
   if (kind === 'hare'){
     for (const s of [-1, 1]){ c.save(); c.translate(s * r * 0.32, -r * 0.85); c.rotate(s * 0.18); c.beginPath(); c.ellipse(0, -r * 0.55, r * 0.2, r * 0.62, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.inner; c.beginPath(); c.ellipse(0, -r * 0.52, r * 0.1, r * 0.45, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.ear; c.restore(); }
+  } else if (kind === 'dino'){
+    c.fillStyle = A.ear;
+    for (const [sx, sy, sr] of [[-0.42, -0.88, 0.17], [-0.15, -1.06, 0.2], [0.15, -1.06, 0.2], [0.42, -0.88, 0.17]]){ c.beginPath(); c.moveTo((sx - sr) * r, (sy + 0.12) * r); c.lineTo(sx * r, (sy - sr * 1.4) * r); c.lineTo((sx + sr) * r, (sy + 0.12) * r); c.closePath(); c.fill(); }
   } else if (kind === 'fox'){
     for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.15, -r * 0.85); c.lineTo(s * r * 0.62, -r * 1.35); c.lineTo(s * r * 0.75, -r * 0.55); c.closePath(); c.fill(); }
   } else {
@@ -265,12 +282,14 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   c.fillStyle = A.head; c.beginPath(); c.arc(0, -r * 0.35, r * 0.7, 0, Math.PI * 2); c.fill();
   if (kind === 'badger'){ c.fillStyle = '#fff'; c.beginPath(); c.ellipse(0, -r * 0.5, r * 0.16, r * 0.55, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#3a3f45'; for (const s of [-1, 1]){ c.beginPath(); c.ellipse(s * r * 0.33, -r * 0.4, r * 0.16, r * 0.3, s * 0.4, 0, Math.PI * 2); c.fill(); } }
   if (kind === 'fox' || kind === 'hare'){ c.fillStyle = '#fff8ee'; c.beginPath(); c.ellipse(0, -r * 0.12, r * 0.38, r * 0.28, 0, 0, Math.PI * 2); c.fill(); }
+  if (kind === 'dino'){ c.fillStyle = '#ffc2e2'; c.beginPath(); c.ellipse(0, -r * 0.12, r * 0.42, r * 0.3, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#c2448a'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.12, -r * 0.2, r * 0.04, 0, Math.PI * 2); c.fill(); } }
   if (kind === 'bear'){ c.fillStyle = '#c98c58'; c.beginPath(); c.ellipse(0, -r * 0.15, r * 0.3, r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
   // eyes + nose + smile
   c.fillStyle = '#1d1d1d';
-  for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25, -r * 0.45, r * 0.09, 0, Math.PI * 2); c.fill(); }
+  const er = kind === 'dino' ? 0.13 : 0.09;
+  for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25, -r * 0.45, r * er, 0, Math.PI * 2); c.fill(); }
   c.fillStyle = '#fff'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25 + r * 0.03, -r * 0.48, r * 0.035, 0, Math.PI * 2); c.fill(); }
-  c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill();
+  if (kind !== 'dino'){ c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill(); }
   c.strokeStyle = '#2a1a10'; c.lineWidth = r * 0.05; c.lineCap = 'round'; c.beginPath(); c.arc(0, -r * 0.18, r * 0.14, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
   if (o.cheeks !== false && kind !== 'badger'){ c.fillStyle = 'rgba(255,120,140,.35)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.45, -r * 0.2, r * 0.1, 0, Math.PI * 2); c.fill(); } }
   c.restore();
@@ -287,14 +306,15 @@ function drawStar(c, x, y, r, fill){
   for (let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
   c.closePath(); c.fillStyle = fill; c.fill(); c.lineWidth = r * 0.12; c.strokeStyle = '#fff'; c.stroke(); c.restore();
 }
-const STICKERS = { 1:{animal:'hare', bg:'#9fd3ff'}, 2:{animal:'hare', bg:'#ffd23f', ball:true}, 4:{animal:'bear', bg:'#7cd18d', friend:'hare'} };
+const STICKERS = { 1:{animal:'runner', bg:'#9fd3ff'}, 2:{animal:'runner', bg:'#ffd23f', ball:true}, 4:{animal:'bear', bg:'#7cd18d', friend:'runner'} };
+const pickKind = k => k === 'runner' ? runner() : k;
 function drawSticker(cv, lvl){
   const c = cv.getContext('2d'), w = cv.width, S = STICKERS[lvl];
   c.clearRect(0, 0, w, w);
   c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, w / 2, w / 2, 0, Math.PI * 2); c.fill();
   c.fillStyle = S.bg; c.beginPath(); c.arc(w / 2, w / 2, w * 0.45, 0, Math.PI * 2); c.fill();
-  if (S.friend) drawAnimal(c, S.friend, w * 0.33, w * 0.58, w * 0.16);
-  drawAnimal(c, S.animal, S.friend ? w * 0.6 : w / 2, w * 0.56, w * 0.21);
+  if (S.friend) drawAnimal(c, pickKind(S.friend), w * 0.33, w * 0.58, w * 0.16);
+  drawAnimal(c, pickKind(S.animal), S.friend ? w * 0.6 : w / 2, w * 0.56, w * 0.21);
   if (S.ball) drawBall(c, w * 0.72, w * 0.76, w * 0.1, -0.3);
   drawStar(c, w * 0.8, w * 0.2, w * 0.12, '#ffb703');
 }
@@ -307,14 +327,14 @@ function drawLevelIcon(cv, lvl){
   if (lvl === 1){
     c.strokeStyle = '#ffd23f'; c.lineWidth = 12; c.lineCap = 'round'; c.setLineDash([2, 22]);
     c.beginPath(); c.moveTo(w * 0.3, w * 0.55); c.quadraticCurveTo(w * 0.55, w * 0.3, w * 0.88, w * 0.5); c.stroke(); c.setLineDash([]);
-    drawAnimal(c, 'hare', w * 0.27, w * 0.58, w * 0.15);
+    drawAnimal(c, runner(), w * 0.27, w * 0.58, w * 0.15);
   } else if (lvl === 2){
-    drawAnimal(c, 'hare', w * 0.55, w * 0.55, w * 0.15);
+    drawAnimal(c, runner(), w * 0.55, w * 0.55, w * 0.15);
     drawBall(c, w * 0.88, w * 0.68, w * 0.08, 0.3);
     c.font = (w * 0.24) + 'px system-ui'; c.textAlign = 'center'; c.fillText('\u{1F446}', w * 0.88, w * 0.98);
   } else {
     drawAnimal(c, 'bear', w * 0.25, w * 0.72, w * 0.13);
-    drawAnimal(c, 'hare', w * 0.5, w * 0.38, w * 0.13);
+    drawAnimal(c, runner(), w * 0.5, w * 0.38, w * 0.13);
     c.strokeStyle = '#fff'; c.lineWidth = 7; c.setLineDash([10, 10]); c.beginPath(); c.moveTo(w * 0.42, w * 0.5); c.quadraticCurveTo(w * 0.28, w * 0.5, w * 0.27, w * 0.6); c.stroke(); c.setLineDash([]);
     drawBall(c, w * 0.35, w * 0.48, w * 0.06, 0.8);
   }
@@ -333,13 +353,19 @@ function show(id){
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pop(); show(b.dataset.go); }));
 function stickers(){ return store.get('stickers', []); }
 function refreshHome(){
-  const got = stickers();
+  const got = stickers(), r = runner();
+  document.querySelectorAll('.who').forEach(b => {
+    const cv = b.querySelector('canvas'), c = cv.getContext('2d');
+    c.clearRect(0, 0, cv.width, cv.height); drawAnimal(c, b.dataset.who, cv.width / 2, cv.height * 0.56, cv.width * 0.26);
+    b.classList.toggle('on', b.dataset.who === r); b.setAttribute('aria-checked', String(b.dataset.who === r));
+  });
   document.querySelectorAll('.level').forEach(b => {
     const l = +b.dataset.level;
     drawLevelIcon(b.querySelector('canvas'), l);
     b.querySelector('.done').classList.toggle('on', got.includes(l));
   });
 }
+document.querySelectorAll('.who').forEach(b => b.addEventListener('click', () => { audio(); pop(); store.set('runner', b.dataset.who); refreshHome(); say(b.dataset.who === 'dino' ? 'pickDino' : 'pickHare'); }));
 document.querySelectorAll('.level').forEach(b => b.addEventListener('click', () => { audio(); pop(); startLevel(+b.dataset.level); }));
 let welcomed = false;
 document.addEventListener('pointerdown', () => { audio(); if (!welcomed && screen === 'home'){ welcomed = true; } }, {once:false});
@@ -414,14 +440,17 @@ let playMs = store.get('playMs', 0), breakShownAt = -1;
 
 function makePlayer(kind, x, y){ return {kind, x, y, path: null, pi: 0, bob: 0, face: 1}; }
 const LEVELS = {
-  1: { intro:'i1', setup(g){ g.players = [makePlayer('hare', 12, 18)]; g.carrier = g.players[0]; g.arrow = true; } },
-  2: { intro:'i2', setup(g){ g.players = [makePlayer('hare', 14, 18)]; g.carrier = g.players[0]; g.arrow = true; g.needGround = true; } },
+  1: { intro:'i1', setup(g){ g.players = [makePlayer(runner(), 12, 18)]; g.carrier = g.players[0]; g.arrow = true; } },
+  2: { intro:'i2', setup(g){ g.players = [makePlayer(runner(), 14, 18)]; g.carrier = g.players[0]; g.arrow = true; g.needGround = true; } },
   4: { intro:'i4', setup(g){
-        const hare = makePlayer('hare', 26, 18), bear = makePlayer('bear', 20, 26), fox = makePlayer('fox', 35, 10), badger = makePlayer('badger', 31.5, 18);
+        const hare = makePlayer(runner(), 26, 18), bear = makePlayer('bear', 20, 26), fox = makePlayer('fox', 35, 10), badger = makePlayer('badger', 31.5, 18);
         badger.opp = true; badger.face = -1;
-        g.players = [hare, bear, fox, badger]; g.carrier = hare; g.passLevel = true; g.needGround = true; g.arrow = false; } }
+        g.players = [hare, bear, fox, badger]; g.carrier = hare; g.passer = hare; g.passLevel = true; g.needGround = true; g.arrow = false; } }
 };
 const NEXT = {1: 2, 2: 4, 4: null};
+const SPEED = {hare: 10, dino: 18, bear: 10, fox: 10};
+const WHO = {hare: 'de haas', dino: 'de dino'};
+const runner = () => store.get('runner', 'hare') === 'dino' ? 'dino' : 'hare';
 
 function startLevel(lvl){
   show('game');
@@ -444,7 +473,7 @@ cv.addEventListener('pointerdown', e => {
   G.idleSince = performance.now();
   if (G.state === 'plan' && !G.passLevel && near(G.carrier, x, y, 5)){
     G.draw = [[G.carrier.x, G.carrier.y], [x, y]];
-  } else if (G.state === 'plan' && G.passLevel && G.carrier.kind !== 'hare' && near(G.carrier, x, y, 5)){
+  } else if (G.state === 'plan' && G.passLevel && G.carrier !== G.passer && near(G.carrier, x, y, 5)){
     G.draw = [[G.carrier.x, G.carrier.y], [x, y]];
   }
 });
@@ -464,7 +493,7 @@ const endPtr = e => {
   ptr = null;
   if (G.draw){ const d = G.draw; G.draw = null; if (!tap) finishLine(d); else handleTap(x, y); return; }
   if (tap) handleTap(x, y);
-  else if (G.state === 'plan' && G.passLevel && G.carrier.kind === 'hare') say('dragHare');
+  else if (G.state === 'plan' && G.passLevel && G.carrier === G.passer) say('dragHare');
 };
 cv.addEventListener('pointerup', endPtr);
 cv.addEventListener('pointercancel', e => { ptr = null; if (G) G.draw = null; });
@@ -489,14 +518,14 @@ function finishLine(d){
 }
 function handleTap(x, y){
   if (G.state === 'ground' && Math.hypot(G.ball.x - x, G.ball.y - y) < 5.5){ groundBall(); return; }
-  if (G.state === 'plan' && G.passLevel && G.carrier.kind === 'hare'){
+  if (G.state === 'plan' && G.passLevel && G.carrier === G.passer){
     const target = G.players.find(p => !p.opp && p !== G.carrier && near(p, x, y, 5));
     if (target){ throwPass(G.carrier, target); return; }
     if (near(G.carrier, x, y, 5) || G.players.some(p => p.opp && near(p, x, y, 5))){ say('dragHare'); G.pulseFriends = performance.now(); }
     return;
   }
   if (G.state === 'plan' && !G.passLevel && !near(G.carrier, x, y, 5)){ say('hintDraw'); G.arrow = true; G.flashArrow = performance.now(); }
-  if (G.state === 'plan' && G.passLevel && G.carrier.kind !== 'hare' && !near(G.carrier, x, y, 5)){ G.arrow = true; G.flashArrow = performance.now(); }
+  if (G.state === 'plan' && G.passLevel && G.carrier !== G.passer && !near(G.carrier, x, y, 5)){ G.arrow = true; G.flashArrow = performance.now(); }
 }
 function throwPass(from, to){
   G.state = 'pass';
@@ -531,7 +560,8 @@ function update(dt){
   const c = G.carrier;
   for (const p of G.players) p.bob = 0;
   if (G.state === 'run' && c.path){
-    let step = 10 * dt;
+    let step = (SPEED[c.kind] || 10) * dt;
+    if (c.kind === 'dino'){ G.trail = G.trail || []; G.trail.push([c.x, c.y, G.t]); }
     while (step > 0 && c.pi < c.path.length){
       const [tx, ty] = c.path[c.pi], dx = tx - c.x, dy = ty - c.y, d = Math.hypot(dx, dy);
       if (d <= step){ c.x = tx; c.y = ty; c.pi++; step -= d; } else { c.x += dx / d * step; c.y += dy / d * step; step = 0; }
@@ -561,7 +591,7 @@ function update(dt){
   if (G.ball.state === 'held'){ G.ball.x = G.carrier.x + 1.4 * G.carrier.face; G.ball.y = G.carrier.y + 0.6 + G.carrier.bob; G.ball.rot = 0.5 * G.carrier.face; }
   for (const f of G.confetti){ f.vy += 30 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.r += dt * 6; }
   // gentle reminder when nothing happens
-  if (G.state === 'plan' && performance.now() - G.idleSince > 9000){ G.idleSince = performance.now(); G.arrow = true; G.flashArrow = performance.now(); say(G.passLevel && G.carrier.kind === 'hare' ? 'i4' : 'hintDraw'); }
+  if (G.state === 'plan' && performance.now() - G.idleSince > 9000){ G.idleSince = performance.now(); G.arrow = true; G.flashArrow = performance.now(); say(G.passLevel && G.carrier === G.passer ? 'i4' : 'hintDraw'); }
   if (screen === 'game'){ playMs += dt * 1000; }
 }
 
@@ -589,7 +619,7 @@ function render(){
   for (const px of [OWN_X, TRY_X]){ ctx.fillStyle = '#fff'; ctx.fillRect(px - 0.25, FH / 2 - 2.8, 0.5, 5.6); ctx.beginPath(); ctx.arc(px, FH / 2 - 2.8, 0.5, 0, 7); ctx.arc(px, FH / 2 + 2.8, 0.5, 0, 7); ctx.fill(); }
   // hint arrow to the try zone
   const flash = G.flashArrow && performance.now() - G.flashArrow < 1600;
-  if ((G.arrow && G.state === 'plan' && !G.draw && !(G.passLevel && G.carrier.kind === 'hare')) || flash){
+  if ((G.arrow && G.state === 'plan' && !G.draw && !(G.passLevel && G.carrier === G.passer)) || flash){
     const c = G.carrier, a = flash ? 0.9 : 0.35 + 0.35 * pulse, x0 = Math.min(c.x + 4, TRY_X - 6), y0 = c.y;
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.25;
     const L = TRY_X + 2 - x0;
@@ -601,11 +631,21 @@ function render(){
   if (G.draw) drawPath(G.draw, '#ffd23f');
   if (G.carrier.path) drawPath(G.carrier.path.slice(G.carrier.pi - 1).map((p, i) => i === 0 ? [G.carrier.x, G.carrier.y] : p), 'rgba(255,210,63,.8)');
   // carrier halo when waiting
-  if (G.state === 'plan' && !(G.passLevel && G.carrier.kind === 'hare')){ ctx.strokeStyle = `rgba(255,255,255,${0.4 + 0.5 * pulse})`; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.arc(G.carrier.x, G.carrier.y + 0.3, 3.4 + pulse * 0.4, 0, 7); ctx.stroke(); }
+  if (G.state === 'plan' && !(G.passLevel && G.carrier === G.passer)){ ctx.strokeStyle = `rgba(255,255,255,${0.4 + 0.5 * pulse})`; ctx.lineWidth = 0.35; ctx.beginPath(); ctx.arc(G.carrier.x, G.carrier.y + 0.3, 3.4 + pulse * 0.4, 0, 7); ctx.stroke(); }
   // friends pulse in the pass level
-  if (G.passLevel && G.state === 'plan' && G.carrier.kind === 'hare'){
+  if (G.passLevel && G.state === 'plan' && G.carrier === G.passer){
     const extra = G.pulseFriends && performance.now() - G.pulseFriends < 1500 ? 0.9 : 0.5;
     for (const p of G.players) if (!p.opp && p !== G.carrier){ ctx.strokeStyle = `rgba(255,255,255,${extra * (0.4 + 0.6 * pulse)})`; ctx.lineWidth = 0.4; ctx.beginPath(); ctx.arc(p.x, p.y + 0.3, 3.4 + pulse * 0.5, 0, 7); ctx.stroke(); }
+  }
+  // speed streaks behind the dino
+  if (G.trail){
+    G.trail = G.trail.filter(p => G.t - p[2] < 0.35);
+    if (G.trail.length > 1 && G.state === 'run'){
+      const a = G.trail[0], b = G.trail[G.trail.length - 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(ang); ctx.lineCap = 'round';
+      for (const [dy, len, al] of [[-1.3, 5, 0.75], [0, 7, 0.9], [1.3, 5, 0.75]]){ ctx.strokeStyle = `rgba(255,143,200,${al})`; ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(-2.6, dy); ctx.lineTo(-2.6 - len, dy); ctx.stroke(); }
+      ctx.restore();
+    }
   }
   // players (sorted by y for depth)
   [...G.players].sort((a, b) => a.y - b.y).forEach(p => drawAnimal(ctx, p.kind, p.x, p.y, 2.2, {bob: p.bob}));
