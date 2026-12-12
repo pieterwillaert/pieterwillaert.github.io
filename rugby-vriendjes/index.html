@@ -44,9 +44,14 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .level .done svg{width:32px;height:32px}
 .homeRow{display:flex;gap:24px}
 #albumBtn{background:#ffe7a3}
-.pick{display:flex;gap:28px;align-items:center}
-#albumBtn{margin-left:24px}
-.who{width:clamp(104px,11vw,130px);height:clamp(104px,11vw,130px);border-radius:50%;background:rgba(255,255,255,.35);padding:6px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pick{display:flex;gap:22px;align-items:center}
+.whoRow{display:flex;gap:14px}
+#kitBtn{margin-left:14px;background:#cfe6ff}
+.who.locked{background:rgba(0,0,0,.18);position:relative}
+.who.locked canvas{filter:grayscale(1) brightness(.55);opacity:.7}
+.who .lock{position:absolute;right:-6px;bottom:-6px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.who .lock svg{width:24px;height:24px}
+.who{position:relative;width:clamp(84px,8.6vw,108px);height:clamp(84px,8.6vw,108px);border-radius:50%;background:rgba(255,255,255,.35);padding:6px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .who canvas{width:100%;height:100%;display:block}
 .who.on{background:#fff;outline:7px solid var(--sun);outline-offset:0}
 .who:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
@@ -56,9 +61,9 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 </style>
 <section id="home" class="screen show">
   <h1>Rugby Vriendjes</h1>
-  <div class="pick" role="radiogroup" aria-label="Kies je speler">
-    <button class="who" data-who="hare" role="radio" aria-label="De haas"><canvas width="200" height="200"></canvas></button>
-    <button class="who" data-who="dino" role="radio" aria-label="De roze dino"><canvas width="200" height="200"></canvas></button>
+  <div class="pick">
+    <div class="whoRow" id="homeWho" role="radiogroup" aria-label="Kies je speler"></div>
+    <button id="kitBtn" class="big" aria-label="Kleedkamer"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 8-10 8s-8-3-10-8z" fill="#2d6cdf" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="32" width="24" height="6" fill="#fff"/></svg></button>
     <button id="albumBtn" class="big" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
   </div>
   <div class="levels" id="levels"></div>
@@ -89,11 +94,31 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 </style>
 <section id="album" class="screen">
   <h2 id="albumTitle">Mijn stickers</h2>
-  <div class="pick" role="radiogroup" aria-label="Wiens stickers">
-    <button class="who" data-who="hare" role="radio" aria-label="Stickers van de haas"><canvas width="200" height="200"></canvas></button>
-    <button class="who" data-who="dino" role="radio" aria-label="Stickers van de dino"><canvas width="200" height="200"></canvas></button>
-  </div>
+  <div class="whoRow" id="albumWho" role="radiogroup" aria-label="Wiens stickers"></div>
   <div id="stickers"></div>
+  <button class="big home" data-go="home" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+</section>
+
+<style>
+#kit{flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:radial-gradient(circle at 50% 20%,#cfe6ff,#5b8fd9 75%)}
+#kit h2{margin:0;font-size:clamp(34px,5vw,56px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+#kitPreview{width:clamp(170px,20vw,230px);height:clamp(170px,20vw,230px);background:rgba(255,255,255,.5);border-radius:50%}
+.kitRow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.kitItem{width:clamp(78px,8.4vw,100px);height:clamp(78px,8.4vw,100px);border-radius:24px;background:#fff;position:relative;padding:4px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.kitItem canvas{width:100%;height:100%;display:block}
+.kitItem.on{outline:7px solid var(--sun)}
+.kitItem.locked canvas{filter:grayscale(1);opacity:.35}
+.kitItem .need{position:absolute;inset:auto 0 6px 0;font-weight:800;font-size:18px;color:#1d2b3a;display:flex;align-items:center;justify-content:center;gap:3px}
+.kitItem .need svg{width:18px;height:18px}
+#kitCount{color:#1d2b3a;font-weight:900;font-size:30px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 18px 4px 12px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#kitCount svg{width:30px;height:30px}
+</style>
+<section id="kit" class="screen">
+  <h2>Kleedkamer</h2>
+  <div id="kitCount"></div>
+  <canvas id="kitPreview" width="460" height="460"></canvas>
+  <div class="kitRow" id="kitShirts" role="radiogroup" aria-label="Shirts"></div>
+  <div class="kitRow" id="kitAccs" role="radiogroup" aria-label="Extraatjes"></div>
   <button class="big home" data-go="home" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 </section>
 
@@ -114,8 +139,9 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     <div id="tipList"></div>
     <div class="pbtns">
       <button class="pbtn" id="voiceTest">Test het geluid</button>
+      <label class="pbtn" style="display:flex;align-items:center;gap:10px">Clubkleuren <input type="color" id="club1" style="width:44px;height:36px;border:0;background:none"> <input type="color" id="club2" style="width:44px;height:36px;border:0;background:none"></label>
       <button class="pbtn" id="breakToggle">Pauze na 10 minuten: aan</button>
-      <button class="pbtn warn" id="resetBtn">Stickers wissen (haas en dino)</button>
+      <button class="pbtn warn" id="resetBtn">Alle stickers wissen</button>
       <button class="pbtn dark" data-go="home">Terug</button>
     </div>
     <p id="voiceInfo" style="font-size:14px;color:#5b6b7a;margin-top:12px"></p>
@@ -137,6 +163,8 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
   <div class="card">
     <h2>Super!</h2>
     <canvas id="doneSticker" width="440" height="440"></canvas>
+    <div id="newFriend" style="display:none;align-items:center;gap:14px;background:#fff4c7;border-radius:24px;padding:10px 18px"><canvas id="newFriendCv" width="200" height="200" style="width:96px;height:96px"></canvas><b style="font-size:26px;color:#c36b00">Nieuw vriendje!</b></div>
+    <div id="newKit" style="display:none;align-items:center;gap:10px;background:#e3f0ff;border-radius:24px;padding:8px 16px"><b style="font-size:20px;color:#1d5bb5">Nieuw in de kleedkamer!</b></div>
     <div class="drow">
       <button class="big home" id="doneHome" aria-label="Naar huis"><svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5V21h-6v-6H9v6H3z" fill="#fff" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
       <button class="big again" id="doneAgain" aria-label="Opnieuw"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -172,6 +200,16 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 const LINES = {
   pickDino:'Dit is de roze dino. Zij loopt supersnel!',
   pickHare:'Dit is de haas. Hij loopt snel!',
+  pickTurtle:'Dit is de schildpad. Traag, maar met een sterk schild!',
+  pickKangaroo:'Dit is de kangoeroe. Hij kan over een das springen!',
+  pickUnicorn:'Dit is de eenhoorn. Kijk naar de regenboog!',
+  locked:'Maak eerst een stickerkaart helemaal vol. Dan krijg je een nieuw vriendje!',
+  shell:'Kloenk! Het schild beschermt je!',
+  hop:'Hop! Over de das gesprongen!',
+  newFriend:() => 'Hoera! Een nieuw vriendje: ' + (G && G.newFriend ? WHO[G.newFriend] : '') + '!',
+  kit:'De kleedkamer! Kies een shirt voor je ploeg.',
+  kitLocked:'Verzamel nog meer stickers voor dit.',
+  kitPick:'Mooi!',
   hintDraw:() => 'Teken een lijn, van ' + (NAMES[G && G.carrier && G.carrier.kind] || who()) + ' naar de lijn daar.',
   wrong:'Oei, de andere kant! We lopen naar die lijn daar.',
   out:'Oei, buiten de lijn! Blijf op het veld.',
@@ -286,8 +324,40 @@ const ANIMALS = {
   bear:  {head:'#9a6233', ear:'#9a6233', inner:'#c98c58', shirt:'#2d6cdf', hoop:'#ffffff', name:'beer'},
   fox:   {head:'#ef7a2f', ear:'#ef7a2f', inner:'#2a1a10', shirt:'#2d6cdf', hoop:'#ffffff', name:'vos'},
   dino:  {head:'#ff8fc8', ear:'#c2448a', inner:'#c2448a', shirt:'#2d6cdf', hoop:'#ffffff', name:'dino'},
+  turtle:{head:'#86cc6e', ear:'#86cc6e', inner:'#5a9e48', shirt:'#2d6cdf', hoop:'#ffffff', name:'schildpad'},
+  kangaroo:{head:'#c98b55', ear:'#c98b55', inner:'#eab98a', shirt:'#2d6cdf', hoop:'#ffffff', name:'kangoeroe'},
+  unicorn:{head:'#fbf7ff', ear:'#fbf7ff', inner:'#ffc2e2', shirt:'#2d6cdf', hoop:'#ffffff', name:'eenhoorn'},
   badger:{head:'#9aa3ab', ear:'#3a3f45', inner:'#3a3f45', shirt:'#e2463f', hoop:'#ffd23f', name:'das'}
 };
+// ---- the team's kit (changing room)
+const SHIRTS = [
+  {id:'blue', need:0, c:['#2d6cdf', '#ffffff']},
+  {id:'club', need:1, club:true},
+  {id:'redwhite', need:4, c:['#e2463f', '#ffffff']},
+  {id:'greengold', need:8, c:['#2e9e57', '#ffd23f']},
+  {id:'pink', need:12, c:['#ff6fb5', '#8e5bd8']},
+  {id:'blackgold', need:16, c:['#1d1d1d', '#ffcf3f']},
+  {id:'rainbow', need:24, c:['#8e5bd8', 'rainbow']}
+];
+const ACCS = [{id:'none', need:0}, {id:'band', need:3}, {id:'bow', need:6}, {id:'cap', need:10}, {id:'glasses', need:14}, {id:'crown', need:20}];
+const clubColors = () => store.get('clubColors', ['#2d6cdf', '#ffffff']);
+function shirtColors(id){ const S = SHIRTS.find(x => x.id === id) || SHIRTS[0]; return S.club ? clubColors() : S.c; }
+let kitCache = null;
+function teamKit(){
+  if (!kitCache){ const k = store.get('kit', {shirt:'blue', acc:'none'}), [shirt, hoop] = shirtColors(k.shirt); kitCache = {shirt, hoop, acc: k.acc || 'none'}; }
+  return kitCache;
+}
+function setKit(part, id){ const k = store.get('kit', {shirt:'blue', acc:'none'}); k[part] = id; store.set('kit', k); kitCache = null; }
+function drawAcc(c, id, r, K){
+  if (!id || id === 'none') return;
+  c.save();
+  if (id === 'band'){ c.save(); c.beginPath(); c.arc(0, -r * 0.35, r * 0.7, 0, Math.PI * 2); c.clip(); c.fillStyle = '#e2463f'; c.fillRect(-r, -r * 0.78, r * 2, r * 0.16); c.restore(); c.fillStyle = '#e2463f'; c.beginPath(); c.moveTo(r * 0.62, -r * 0.7); c.lineTo(r * 0.98, -r * 0.88); c.lineTo(r * 0.92, -r * 0.6); c.closePath(); c.fill(); }
+  if (id === 'bow'){ c.fillStyle = '#ff6fb5'; c.beginPath(); c.moveTo(r * 0.45, -r * 0.95); c.lineTo(r * 0.12, -r * 1.15); c.lineTo(r * 0.14, -r * 0.75); c.closePath(); c.fill(); c.beginPath(); c.moveTo(r * 0.45, -r * 0.95); c.lineTo(r * 0.78, -r * 1.15); c.lineTo(r * 0.76, -r * 0.75); c.closePath(); c.fill(); c.fillStyle = '#d6418f'; c.beginPath(); c.arc(r * 0.45, -r * 0.95, r * 0.09, 0, Math.PI * 2); c.fill(); }
+  if (id === 'cap'){ c.fillStyle = K.shirt; c.beginPath(); c.arc(0, -r * 0.42, r * 0.74, Math.PI * 1.08, Math.PI * 1.92); c.closePath(); c.fill(); c.strokeStyle = K.hoop === 'rainbow' ? '#ffd23f' : K.hoop; c.lineWidth = r * 0.07; c.beginPath(); c.moveTo(0, -r * 1.15); c.lineTo(0, -r * 0.7); c.stroke(); }
+  if (id === 'glasses'){ c.fillStyle = 'rgba(20,20,30,.9)'; for (const s of [-1, 1]){ c.beginPath(); c.ellipse(s * r * 0.26, -r * 0.45, r * 0.17, r * 0.13, 0, 0, Math.PI * 2); c.fill(); } c.strokeStyle = '#1d1d1d'; c.lineWidth = r * 0.05; c.beginPath(); c.moveTo(-r * 0.1, -r * 0.47); c.lineTo(r * 0.1, -r * 0.47); c.stroke(); c.fillStyle = 'rgba(255,255,255,.6)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.26 - r * 0.06, -r * 0.5, r * 0.035, 0, Math.PI * 2); c.fill(); } }
+  if (id === 'crown'){ c.fillStyle = '#ffcf3f'; c.strokeStyle = '#e0a800'; c.lineWidth = r * 0.04; c.beginPath(); c.moveTo(-r * 0.38, -r * 0.95); c.lineTo(-r * 0.4, -r * 1.3); c.lineTo(-r * 0.2, -r * 1.12); c.lineTo(0, -r * 1.38); c.lineTo(r * 0.2, -r * 1.12); c.lineTo(r * 0.4, -r * 1.3); c.lineTo(r * 0.38, -r * 0.95); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#e2463f'; c.beginPath(); c.arc(0, -r * 1.05, r * 0.06, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+}
 function drawAnimal(c, kind, x, y, r, o = {}){
   const A = ANIMALS[kind];
   c.save(); c.translate(x, y);
@@ -301,9 +371,13 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   c.save(); c.rotate(-0.35); c.fillRect(r * 0.8, r * 0.35, r * 0.25, r * 0.75); c.restore();
   // dino tail
   if (kind === 'dino'){ c.fillStyle = A.head; c.beginPath(); c.moveTo(-r * 0.55, r * 0.55); c.quadraticCurveTo(-r * 1.25, r * 0.7, -r * 1.55, r * 0.15); c.quadraticCurveTo(-r * 1.1, r * 0.95, -r * 0.4, r * 0.95); c.closePath(); c.fill(); c.fillStyle = A.ear; for (const t of [0.35, 0.65]){ const tx = -r * (0.6 + t * 0.8), ty = r * (0.62 - t * 0.25); c.beginPath(); c.moveTo(tx - r * 0.1, ty); c.lineTo(tx, ty - r * 0.22); c.lineTo(tx + r * 0.1, ty); c.fill(); } }
-  // body / shirt
-  c.fillStyle = A.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * 0.9, r * 0.72, 0, 0, Math.PI * 2); c.fill();
-  c.fillStyle = A.hoop; c.fillRect(-r * 0.86, r * 0.32, r * 1.72, r * 0.22);
+  // turtle shell behind the body
+  if (kind === 'turtle'){ c.fillStyle = '#4f8f3e'; c.beginPath(); c.ellipse(0, r * 0.4, r * 1.12, r * 0.92, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#8ccf6d'; c.lineWidth = r * 0.08; for (const [hx, hy] of [[-0.75, 0.05], [0.75, 0.05], [-0.8, 0.75], [0.8, 0.75]]){ c.beginPath(); c.arc(hx * r, hy * r, r * 0.22, 0, Math.PI * 2); c.stroke(); } }
+  // body / shirt (the team wears the kit from the changing room)
+  const team = kind !== 'badger' && o.kit !== false, K = team ? teamKit() : {shirt: A.shirt, hoop: A.hoop};
+  c.fillStyle = K.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * 0.9, r * 0.72, 0, 0, Math.PI * 2); c.fill();
+  if (K.hoop === 'rainbow'){ ['#e2463f', '#ffd23f', '#2e9e57', '#2d6cdf'].forEach((col, i) => { c.fillStyle = col; c.fillRect(-r * 0.86, r * (0.22 + i * 0.09), r * 1.72, r * 0.09); }); }
+  else { c.fillStyle = K.hoop; c.fillRect(-r * 0.86, r * 0.32, r * 1.72, r * 0.22); }
   // ears
   c.fillStyle = A.ear;
   if (kind === 'hare'){
@@ -311,6 +385,13 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   } else if (kind === 'dino'){
     c.fillStyle = A.ear;
     for (const [sx, sy, sr] of [[-0.42, -0.88, 0.17], [-0.15, -1.06, 0.2], [0.15, -1.06, 0.2], [0.42, -0.88, 0.17]]){ c.beginPath(); c.moveTo((sx - sr) * r, (sy + 0.12) * r); c.lineTo(sx * r, (sy - sr * 1.4) * r); c.lineTo((sx + sr) * r, (sy + 0.12) * r); c.closePath(); c.fill(); }
+  } else if (kind === 'turtle'){
+    // no ears
+  } else if (kind === 'kangaroo'){
+    for (const s of [-1, 1]){ c.save(); c.translate(s * r * 0.4, -r * 0.9); c.rotate(s * 0.35); c.beginPath(); c.ellipse(0, -r * 0.3, r * 0.2, r * 0.42, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.inner; c.beginPath(); c.ellipse(0, -r * 0.28, r * 0.1, r * 0.28, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = A.ear; c.restore(); }
+  } else if (kind === 'unicorn'){
+    ['#ff8fc8', '#c9a7ff', '#9fd3ff', '#ffd23f'].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(-r * (0.55 + i * 0.05), -r * (0.85 - i * 0.28), r * 0.24, 0, Math.PI * 2); c.fill(); });
+    c.fillStyle = A.ear; for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.2, -r * 0.9); c.lineTo(s * r * 0.45, -r * 1.25); c.lineTo(s * r * 0.6, -r * 0.75); c.closePath(); c.fill(); }
   } else if (kind === 'fox'){
     for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.15, -r * 0.85); c.lineTo(s * r * 0.62, -r * 1.35); c.lineTo(s * r * 0.75, -r * 0.55); c.closePath(); c.fill(); }
   } else {
@@ -321,6 +402,8 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   if (kind === 'badger'){ c.fillStyle = '#fff'; c.beginPath(); c.ellipse(0, -r * 0.5, r * 0.16, r * 0.55, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#3a3f45'; for (const s of [-1, 1]){ c.beginPath(); c.ellipse(s * r * 0.33, -r * 0.4, r * 0.16, r * 0.3, s * 0.4, 0, Math.PI * 2); c.fill(); } }
   if (kind === 'fox' || kind === 'hare'){ c.fillStyle = '#fff8ee'; c.beginPath(); c.ellipse(0, -r * 0.12, r * 0.38, r * 0.28, 0, 0, Math.PI * 2); c.fill(); }
   if (kind === 'dino'){ c.fillStyle = '#ffc2e2'; c.beginPath(); c.ellipse(0, -r * 0.12, r * 0.42, r * 0.3, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#c2448a'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.12, -r * 0.2, r * 0.04, 0, Math.PI * 2); c.fill(); } }
+  if (kind === 'unicorn'){ c.fillStyle = '#ffcf3f'; c.beginPath(); c.moveTo(-r * 0.13, -r * 0.98); c.lineTo(0, -r * 1.62); c.lineTo(r * 0.13, -r * 0.98); c.closePath(); c.fill(); c.strokeStyle = '#e0a800'; c.lineWidth = r * 0.04; for (const t of [0.25, 0.5, 0.75]){ const yy = -r * (0.98 + t * 0.64), ww = r * 0.13 * (1 - t); c.beginPath(); c.moveTo(-ww, yy + r * 0.04); c.lineTo(ww, yy - r * 0.04); c.stroke(); } }
+  if (kind === 'turtle' || kind === 'kangaroo'){ c.fillStyle = kind === 'turtle' ? '#b5e3a0' : '#eab98a'; c.beginPath(); c.ellipse(0, -r * 0.13, r * 0.36, r * 0.26, 0, 0, Math.PI * 2); c.fill(); }
   if (kind === 'bear'){ c.fillStyle = '#c98c58'; c.beginPath(); c.ellipse(0, -r * 0.15, r * 0.3, r * 0.22, 0, 0, Math.PI * 2); c.fill(); }
   // eyes + nose + smile
   c.fillStyle = '#1d1d1d';
@@ -330,6 +413,7 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   if (kind !== 'dino'){ c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill(); }
   c.strokeStyle = '#2a1a10'; c.lineWidth = r * 0.05; c.lineCap = 'round'; c.beginPath(); c.arc(0, -r * 0.18, r * 0.14, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
   if (o.cheeks !== false && kind !== 'badger'){ c.fillStyle = 'rgba(255,120,140,.35)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.45, -r * 0.2, r * 0.1, 0, Math.PI * 2); c.fill(); } }
+  if (team) drawAcc(c, o.acc !== undefined ? o.acc : K.acc, r, K);
   c.restore();
 }
 function drawBall(c, x, y, r, rot = 0.5){
@@ -347,10 +431,16 @@ function drawStar(c, x, y, r, fill){
 // ============================================================ levels, stickers, level art
 const LEVEL_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const NEXT = {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: null};
-const SPEED = {hare: 10, dino: 18, bear: 10, fox: 10};
-const WHO = {hare: 'de haas', dino: 'de dino'};
-const NAMES = {hare: 'de haas', dino: 'de dino', bear: 'de beer', fox: 'de vos'};
-const runner = () => store.get('runner', 'hare') === 'dino' ? 'dino' : 'hare';
+const CHARS = ['hare', 'dino', 'turtle', 'kangaroo', 'unicorn'];
+const UNLOCK = {turtle: 1, kangaroo: 2, unicorn: 3}; // number of full sticker sheets needed
+const SPEED = {hare: 10, dino: 18, turtle: 7, kangaroo: 13, unicorn: 12, bear: 10, fox: 10};
+const WHO = {hare: 'de haas', dino: 'de dino', turtle: 'de schildpad', kangaroo: 'de kangoeroe', unicorn: 'de eenhoorn'};
+const NAMES = Object.assign({bear: 'de beer', fox: 'de vos'}, WHO);
+const fullSheets = () => CHARS.filter(k => sheet(k).length >= 8).length;
+const isUnlocked = k => !UNLOCK[k] || fullSheets() >= UNLOCK[k];
+const unlockedChars = () => CHARS.filter(isUnlocked);
+const totalStickers = () => CHARS.reduce((n, k) => n + sheet(k).length, 0);
+const runner = () => { const k = store.get('runner', 'hare'); return CHARS.includes(k) && isUnlocked(k) ? k : 'hare'; };
 const who = () => WHO[runner()];
 const STICKER_BG = {1:'#9fd3ff', 2:'#ffd23f', 3:'#ffb4a8', 4:'#7cd18d', 5:'#c9a7ff', 6:'#ffc2e2', 7:'#9ee6d2', 8:'#ffcf99'};
 
@@ -412,24 +502,29 @@ function show(id){
   if (id === 'album') renderAlbum();
   if (id === 'parent') renderParent();
   if (id === 'game') resize();
+  if (id === 'kit') renderKit();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { pop(); show(b.dataset.go); }));
 const STAR_SVG = '<span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span>';
 $('#levels').innerHTML = LEVEL_IDS.map(l => `<button class="level" data-level="${l}" aria-label="Spel ${l}"><canvas width="240" height="240"></canvas>${STAR_SVG}</button>`).join('');
 function drawWho(btn){ const cv = btn.querySelector('canvas'), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); drawAnimal(c, btn.dataset.who, cv.width / 2, cv.height * 0.56, cv.width * 0.26); }
+const PICK_LINE = {hare:'pickHare', dino:'pickDino', turtle:'pickTurtle', kangaroo:'pickKangaroo', unicorn:'pickUnicorn'};
+function renderWhoRow(box, list, selected, onPick){
+  box.innerHTML = list.map(k => `<button class="who${isUnlocked(k) ? '' : ' locked'}${k === selected ? ' on' : ''}" data-who="${k}" role="radio" aria-checked="${k === selected}" aria-label="${WHO[k]}"><canvas width="200" height="200"></canvas>${isUnlocked(k) ? '' : '<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#1d2b3a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1d2b3a" stroke-width="2.4"/></svg></span>'}</button>`).join('');
+  box.querySelectorAll('.who').forEach(b => { drawWho(b); b.addEventListener('click', () => { audio(); pop(); onPick(b.dataset.who); }); });
+}
 function refreshHome(){
   const got = sheet(runner()), r = runner();
-  document.querySelectorAll('#home .who').forEach(b => { drawWho(b); b.classList.toggle('on', b.dataset.who === r); b.setAttribute('aria-checked', String(b.dataset.who === r)); });
+  renderWhoRow($('#homeWho'), CHARS, r, k => { if (!isUnlocked(k)){ say('locked'); return; } store.set('runner', k); refreshHome(); say(PICK_LINE[k]); });
   document.querySelectorAll('.level').forEach(b => { const l = +b.dataset.level; drawLevelIcon(b.querySelector('canvas'), l); b.querySelector('.done').classList.toggle('on', got.includes(l)); });
 }
-document.querySelectorAll('#home .who').forEach(b => b.addEventListener('click', () => { audio(); pop(); store.set('runner', b.dataset.who); refreshHome(); say(b.dataset.who === 'dino' ? 'pickDino' : 'pickHare'); }));
+$('#kitBtn').addEventListener('click', () => { pop(); show('kit'); say('kit'); });
 document.querySelectorAll('.level').forEach(b => b.addEventListener('click', () => { audio(); pop(); startLevel(+b.dataset.level); }));
 $('#albumBtn').addEventListener('click', () => { pop(); albumWho = runner(); show('album'); say('album'); });
 
 let albumWho = 'hare';
-document.querySelectorAll('#album .who').forEach(b => b.addEventListener('click', () => { pop(); albumWho = b.dataset.who; renderAlbum(); say(albumWho === 'dino' ? 'albumDino' : 'albumHare'); }));
 function renderAlbum(){
-  document.querySelectorAll('#album .who').forEach(b => { drawWho(b); b.classList.toggle('on', b.dataset.who === albumWho); b.setAttribute('aria-checked', String(b.dataset.who === albumWho)); });
+  renderWhoRow($('#albumWho'), unlockedChars(), albumWho, k => { albumWho = k; renderAlbum(); say('Stickers van ' + WHO[k] + '.'); });
   $('#albumTitle').textContent = 'Stickers van ' + WHO[albumWho];
   const got = sheet(albumWho), box = $('#stickers');
   box.innerHTML = '';
@@ -473,7 +568,8 @@ let resetArmed = false;
 function renderParent(){
   $('#tipList').innerHTML = LEVEL_IDS.map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
   $('#breakToggle').textContent = 'Pauze na 10 minuten: ' + (store.get('breakOn', true) ? 'aan' : 'uit');
-  resetArmed = false; $('#resetBtn').textContent = 'Stickers wissen (haas en dino)';
+  resetArmed = false; $('#resetBtn').textContent = 'Alle stickers wissen';
+  const cc = clubColors(); $('#club1').value = cc[0]; $('#club2').value = cc[1];
   pickVoice(); soundInfo();
 }
 $('#voiceTest').addEventListener('click', () => { unlockAudio(); chime(); setTimeout(() => say('try1'), 700); setTimeout(soundInfo, 1500); });
@@ -488,8 +584,34 @@ function soundInfo(){
 $('#breakToggle').addEventListener('click', () => { store.set('breakOn', !store.get('breakOn', true)); renderParent(); });
 $('#resetBtn').addEventListener('click', () => {
   if (!resetArmed){ resetArmed = true; $('#resetBtn').textContent = 'Zeker? Tik nog eens om te wissen'; return; }
-  store.set('stickers.hare', []); store.set('stickers.dino', []); resetArmed = false; $('#resetBtn').textContent = 'Stickers gewist';
+  CHARS.forEach(k => store.set('stickers.' + k, [])); resetArmed = false; $('#resetBtn').textContent = 'Stickers gewist';
 });
+
+// ============================================================ changing room
+function renderKit(){
+  const n = totalStickers(), k = store.get('kit', {shirt:'blue', acc:'none'});
+  $('#kitCount').innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffb703"/></svg><span></span>'; $('#kitCount span').textContent = String(n);
+  const pv = $('#kitPreview'), pc = pv.getContext('2d'); pc.clearRect(0, 0, pv.width, pv.height); drawAnimal(pc, runner(), pv.width / 2, pv.height * 0.58, pv.width * 0.27);
+  const item = (part, it, draw) => {
+    const b = document.createElement('button'); b.className = 'kitItem' + (n < it.need ? ' locked' : '') + (k[part] === it.id ? ' on' : '');
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k[part] === it.id)); b.setAttribute('aria-label', it.id);
+    const cv = document.createElement('canvas'); cv.width = cv.height = 200; b.appendChild(cv); draw(cv.getContext('2d'));
+    if (n < it.need){ const t = document.createElement('span'); t.className = 'need'; t.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffb703"/></svg><span></span>'; t.querySelector('span').textContent = String(it.need); b.appendChild(t); }
+    b.addEventListener('click', () => { pop(); if (n < it.need){ say('kitLocked'); return; } setKit(part, it.id); renderKit(); say('kitPick'); });
+    return b;
+  };
+  const sh = $('#kitShirts'); sh.innerHTML = '';
+  SHIRTS.forEach(it => sh.appendChild(item('shirt', it, c => {
+    const [a, h] = shirtColors(it.id);
+    c.fillStyle = a; c.beginPath(); c.moveTo(70, 30); c.lineTo(30, 55); c.lineTo(45, 90); c.lineTo(60, 82); c.lineTo(60, 170); c.lineTo(140, 170); c.lineTo(140, 82); c.lineTo(155, 90); c.lineTo(170, 55); c.lineTo(130, 30); c.quadraticCurveTo(100, 55, 70, 30); c.closePath(); c.fill();
+    if (h === 'rainbow') ['#e2463f', '#ffd23f', '#2e9e57', '#2d6cdf'].forEach((col, i) => { c.fillStyle = col; c.fillRect(60, 100 + i * 10, 80, 10); });
+    else { c.fillStyle = h; c.fillRect(60, 104, 80, 24); }
+    c.strokeStyle = '#1d2b3a'; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); c.moveTo(70, 30); c.lineTo(30, 55); c.lineTo(45, 90); c.lineTo(60, 82); c.lineTo(60, 170); c.lineTo(140, 170); c.lineTo(140, 82); c.lineTo(155, 90); c.lineTo(170, 55); c.lineTo(130, 30); c.quadraticCurveTo(100, 55, 70, 30); c.stroke();
+  })));
+  const ac = $('#kitAccs'); ac.innerHTML = '';
+  ACCS.forEach(it => ac.appendChild(item('acc', it, c => drawAnimal(c, runner(), 100, 118, 58, {acc: it.id}))));
+}
+['club1', 'club2'].forEach(id => $('#' + id).addEventListener('input', () => { store.set('clubColors', [$('#club1').value, $('#club2').value]); kitCache = null; }));
 
 // ============================================================ game world
 const FW = 60, FH = 36, TRY_X = 55, OWN_X = 5, PAD = 3.5;
@@ -613,7 +735,11 @@ function celebrate(){
   G.state = 'scored'; G.stateT = 0;
   chime(); say('try' + G.lvl);
   for (let i = 0; i < 90; i++) G.confetti.push({x: G.ball.x + (Math.random() - 0.5) * 6, y: G.ball.y - 2, vx: (Math.random() - 0.5) * 18, vy: -Math.random() * 18 - 6, c: ['#ffd23f', '#e2463f', '#2d6cdf', '#ffffff', '#7cd18d'][i % 5], r: Math.random() * 6.28});
+  const before = unlockedChars(), kitBefore = totalStickers();
   addSticker(runner(), G.lvl);
+  G.newFriend = unlockedChars().find(k => !before.includes(k)) || null;
+  const kitAfter = totalStickers();
+  G.newKit = [...SHIRTS, ...ACCS].some(it => it.need > kitBefore && it.need <= kitAfter);
   G.newSticker = true;
 }
 function stopPlay(kind, at){
@@ -649,7 +775,17 @@ function outCheck(p){
 function carrierCheck(p){
   if (outCheck(p)) return true;
   if (!G.needGround && p.x >= TRY_X + 0.6){ G.ball.x = p.x + 1; G.ball.y = p.y + 1; G.ball.state = 'grounded'; celebrate(); return true; }
-  for (const b of G.players) if (b.opp && (b.chase || b.guard) && Math.hypot(b.x - p.x, b.y - p.y) < 2.4){ tag(b); return true; }
+  if (G.safeUntil && G.t < G.safeUntil) return false;
+  for (const b of G.players) if (b.opp && (b.chase || b.guard) && Math.hypot(b.x - p.x, b.y - p.y) < 2.4){
+    if (p.kind === 'turtle' && !G.shellUsed){ // the shell blocks the first tag: the badger bounces off
+      G.shellUsed = true; G.safeUntil = G.t + 1; const d = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.x += (b.x - p.x) / d * 5; b.y = Math.max(2, Math.min(FH - 2, b.y + (b.y - p.y) / d * 5));
+      G.fx = {text: 'KLOENK!', x: p.x, y: p.y, t: G.t}; pop(); say('shell'); return false;
+    }
+    if (p.kind === 'kangaroo' && !G.hopUsed){ // one hop over a defender
+      G.hopUsed = true; G.safeUntil = G.t + 0.8; G.hopAt = G.t; G.fx = {text: 'HOP!', x: p.x, y: p.y, t: G.t}; pop(); say('hop'); return false;
+    }
+    tag(b); return true;
+  }
   return false;
 }
 function update(dt){
@@ -670,9 +806,10 @@ function update(dt){
       if (b.chase){ const sp = (SPEED[c.kind] || 10) * b.chase * dt, dx = c.x - b.x, dy = c.y - b.y, d = Math.hypot(dx, dy) || 1; b.x += dx / d * sp; b.y += dy / d * sp; b.face = dx > 0 ? 1 : -1; b.bob = Math.abs(Math.sin(G.t * 14)) * -0.4; }
       if (b.guard && c.x < b.x){ const dy = c.y - b.y, sp = 4.5 * dt; b.y = Math.max(3, Math.min(FH - 3, b.y + Math.max(-sp, Math.min(sp, dy)))); }
     }
-    if (c.kind === 'dino'){ G.trail = G.trail || []; G.trail.push([c.x, c.y, G.t]); }
+    if (c.kind === 'dino' || c.kind === 'unicorn'){ G.trail = G.trail || []; G.trail.push([c.x, c.y, G.t]); }
     if (moveAlong(c, (SPEED[c.kind] || 10) * dt, carrierCheck) === 'stop') return;
-    c.bob = Math.abs(Math.sin(G.t * 16)) * -0.5;
+    c.bob = c.kind === 'kangaroo' ? Math.abs(Math.sin(G.t * 9)) * -1.1 : Math.abs(Math.sin(G.t * 16)) * -0.5;
+    if (G.hopAt !== undefined && G.t - G.hopAt < 0.8) c.bob = -Math.sin((G.t - G.hopAt) / 0.8 * Math.PI) * 4;
     if (!c.path){
       if (c.x >= TRY_X){ G.state = 'ground'; G.lastHint = G.t; say('ground'); }
       else { G.state = 'plan'; G.arrow = true; say('notThere'); }
@@ -754,6 +891,7 @@ function render(){
     if (G.trail.length > 1 && G.state === 'run'){
       const a = G.trail[0], b = G.trail[G.trail.length - 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
       ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(ang); ctx.lineCap = 'round';
+      if (G.carrier.kind === 'unicorn'){ ['#e2463f', '#ff9f1c', '#ffd23f', '#2e9e57', '#2d6cdf', '#8e5bd8'].forEach((col, i) => { ctx.strokeStyle = col; ctx.globalAlpha = 0.85; ctx.lineWidth = 0.42; ctx.beginPath(); ctx.moveTo(-2, -1.1 + i * 0.42); ctx.lineTo(-10, -1.1 + i * 0.42); ctx.stroke(); }); ctx.globalAlpha = 1; } else
       for (const [dy, len, al] of [[-1.3, 5, 0.75], [0, 7, 0.9], [1.3, 5, 0.75]]){ ctx.strokeStyle = `rgba(255,143,200,${al})`; ctx.lineWidth = 0.45; ctx.beginPath(); ctx.moveTo(-2.6, dy); ctx.lineTo(-2.6 - len, dy); ctx.stroke(); }
       ctx.restore();
     }
@@ -765,6 +903,7 @@ function render(){
     ribbon(ctx, x, y, 0.9, k * 5);
     if (k < 1 || R.t < 1.6){ ctx.save(); ctx.font = 'bold 2.6px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1d2b3a'; ctx.lineWidth = 0.4; ctx.strokeText('TAG!', R.b.x, R.b.y - 4.2); ctx.fillText('TAG!', R.b.x, R.b.y - 4.2); ctx.restore(); }
   }
+  if (G.fx && G.t - G.fx.t < 1.4){ const f = G.fx, up = (G.t - f.t) * 2; ctx.save(); ctx.font = 'bold 2.8px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 0.45; ctx.strokeStyle = '#1d2b3a'; ctx.fillStyle = '#ffd23f'; ctx.strokeText(f.text, f.x, f.y - 4.5 - up); ctx.fillText(f.text, f.x, f.y - 4.5 - up); ctx.restore(); }
   drawBall(ctx, G.ball.x, G.ball.y, G.ball.state === 'grounded' ? 1.1 : 0.95, G.ball.rot || 0.5);
   if (G.state === 'ground'){
     const b = G.ball, k = Math.sin(G.t * 6) * 0.6;
@@ -807,6 +946,9 @@ requestAnimationFrame(loop);
 function showDone(){
   store.set('playMs', playMs);
   drawSticker($('#doneSticker'), G.lvl);
+  $('#newFriend').style.display = G.newFriend ? 'flex' : 'none';
+  if (G.newFriend){ const fc = $('#newFriendCv'), c2 = fc.getContext('2d'); c2.clearRect(0, 0, fc.width, fc.height); drawAnimal(c2, G.newFriend, 100, 112, 52); setTimeout(() => { chime(); say('newFriend'); }, 1800); }
+  $('#newKit').style.display = G.newKit ? 'flex' : 'none';
   $('#doneNext').style.display = NEXT[G.lvl] ? '' : 'none';
   $('#done').classList.add('show');
 }
