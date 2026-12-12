@@ -27,6 +27,12 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .big:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .big svg{width:64px;height:64px}
 .go{background:var(--sun)}.home{background:#9fd3ff}.again{background:#ffb4a8}
+@media (hover:hover) and (pointer:fine){
+  .big,.level,.who,.corner,.kitItem,#parentBtn,#soundBtn,.pbtn{transition:transform .15s ease}
+  .big:hover,.level:hover,.who:hover,.corner:hover,.kitItem:hover,#parentBtn:hover,#soundBtn:hover{transform:rotate(-4deg) scale(1.05)}
+  .level:nth-child(even):hover,.who:nth-child(even):hover,.kitItem:nth-child(even):hover{transform:rotate(4deg) scale(1.05)}
+  .pbtn:hover{transform:rotate(-1.5deg)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,6 +63,12 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
 .who:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 #parentBtn{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
 #parentBtn svg{width:40px;height:40px}
+#soundBtn{position:absolute;right:calc(102px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+#soundBtn svg{width:40px;height:40px}
+#soundBtn .snd-off{display:none}
+#soundBtn.off{background:rgba(226,70,63,.75)}
+#soundBtn.off .snd-on{display:none}
+#soundBtn.off .snd-off{display:block}
 #parentBtn .ring{position:absolute;inset:0;width:72px;height:72px;transform:rotate(-90deg)}
 </style>
 <section id="home" class="screen show">
@@ -67,6 +79,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
     <button id="albumBtn" class="big" data-i18n-aria="album" aria-label="Mijn stickers"><svg viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="8" fill="#ff8a5b"/><rect x="14" y="12" width="36" height="40" rx="5" fill="#fff"/><circle cx="25" cy="25" r="7" fill="#ffd23f"/><circle cx="40" cy="38" r="7" fill="#7cd18d"/><circle cx="40" cy="22" r="5" fill="#9fd3ff"/></svg></button>
   </div>
   <div class="levels" id="levels"></div>
+  <button id="soundBtn" data-i18n-aria="sound" aria-label="Geluid aan of uit" aria-pressed="true"><svg class="snd-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button id="parentBtn" data-i18n-aria="parentBtn" aria-label="Voor ouders: 3 seconden vasthouden"><svg class="ring" viewBox="0 0 72 72"><circle id="parentRing" cx="36" cy="36" r="32" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="#fff"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </section>
 
@@ -149,7 +162,6 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
       <button class="pbtn dark" data-go="home" data-i18n="back">Terug</button>
     </div>
     <p id="voiceInfo" style="font-size:14px;color:#5b6b7a;margin-top:12px"></p>
-    <div id="tipList"></div>
   </div>
 </section>
 
@@ -214,7 +226,7 @@ const I18N = {
       voiceTest:'Test het geluid', clubColors:'Clubkleuren', breakToggle: on => 'Pauze na 10 minuten: ' + (on ? 'aan' : 'uit'),
       resetAll:'Alle stickers wissen', resetSure:'Zeker? Tik nog eens om te wissen', resetDone:'Stickers gewist', back:'Terug', language:'Taal',
       stickersOf: k => 'Stickers van ' + I18N.nl.names[k], game:'Spel', home:'Naar huis', again:'Opnieuw', next:'Volgend spel', album:'Mijn stickers',
-      pickPlayer:'Kies je speler', parentBtn:'Voor ouders: 3 seconden vasthouden', shirts:'Shirts', extras:'Extraatjes',
+      pickPlayer:'Kies je speler', sound:'Geluid aan of uit', parentBtn:'Voor ouders: 3 seconden vasthouden', shirts:'Shirts', extras:'Extraatjes',
       tryWord:'TRY!', shellWord:'KLOENK!', hopWord:'HOP!', tagWord:'TAG!',
       voiceFound: v => 'Stem: ' + v, voiceNone:'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.',
       soundInfo: (st, sess, sp, list) => 'Geluid: ' + (st || 'nog niet gestart') + ' · audiosessie: ' + (sess || 'niet beschikbaar') + ' · spraak: ' + (sp ? 'ja' : 'nee') + ' · stemmen: ' + (list || 'geen gevonden')
@@ -268,7 +280,7 @@ const I18N = {
       voiceTest:'Tester le son', clubColors:'Couleurs du club', breakToggle: on => 'Pause après 10 minutes : ' + (on ? 'oui' : 'non'),
       resetAll:'Effacer tous les autocollants', resetSure:'Sûr ? Touche encore pour effacer', resetDone:'Autocollants effacés', back:'Retour', language:'Langue',
       stickersOf: k => 'Les autocollants ' + deFr(I18N.fr.names[k]), game:'Jeu', home:'Accueil', again:'Recommencer', next:'Jeu suivant', album:'Mes autocollants',
-      pickPlayer:'Choisis ton joueur', parentBtn:'Pour les parents : maintenir 3 secondes', shirts:'Maillots', extras:'Accessoires',
+      pickPlayer:'Choisis ton joueur', sound:'Son activé ou coupé', parentBtn:'Pour les parents : maintenir 3 secondes', shirts:'Maillots', extras:'Accessoires',
       tryWord:'ESSAI !', shellWord:'BONK !', hopWord:'HOP !', tagWord:'TAG !',
       voiceFound: v => 'Voix : ' + v, voiceNone:'Aucune voix française trouvée sur cet appareil. Les jeux fonctionnent aussi sans le son.',
       soundInfo: (st, sess, sp, list) => 'Son : ' + (st || 'pas encore démarré') + ' · session audio : ' + (sess || 'indisponible') + ' · parole : ' + (sp ? 'oui' : 'non') + ' · voix : ' + (list || 'aucune')
@@ -322,7 +334,7 @@ const I18N = {
       voiceTest:'Test the sound', clubColors:'Club colours', breakToggle: on => 'Break after 10 minutes: ' + (on ? 'on' : 'off'),
       resetAll:'Clear all stickers', resetSure:'Sure? Tap again to clear', resetDone:'Stickers cleared', back:'Back', language:'Language',
       stickersOf: k => cap(I18N.en.names[k]) + "'s stickers", game:'Game', home:'Home', again:'Again', next:'Next game', album:'My stickers',
-      pickPlayer:'Pick your player', parentBtn:'For parents: hold for 3 seconds', shirts:'Shirts', extras:'Extras',
+      pickPlayer:'Pick your player', sound:'Sound on or off', parentBtn:'For parents: hold for 3 seconds', shirts:'Shirts', extras:'Extras',
       tryWord:'TRY!', shellWord:'BONK!', hopWord:'HOP!', tagWord:'TAG!',
       voiceFound: v => 'Voice: ' + v, voiceNone:'No English voice found on this device. The games also work without sound.',
       soundInfo: (st, sess, sp, list) => 'Sound: ' + (st || 'not started yet') + ' · audio session: ' + (sess || 'not available') + ' · speech: ' + (sp ? 'yes' : 'no') + ' · voices: ' + (list || 'none found')
@@ -403,7 +415,9 @@ function speakNow(text){
   try{ speechSynthesis.resume(); }catch(e){}
   speechSynthesis.speak(u);
 }
+let muted = store.get('muted', false);
 function say(key){
+  if (muted) return;
   const L = T().lines[key] !== undefined ? T().lines[key] : I18N.nl.lines[key], text = typeof L === 'function' ? L() : (L || key);
   if (!window.speechSynthesis) return;
   try{
@@ -433,6 +447,7 @@ function unlockAudio(){
 ['touchend', 'click', 'pointerup', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, {capture: true, passive: true}));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running'){ try{ actx.resume(); }catch(e){} } });
 function whistle(){
+  if (muted) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime, o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
   o.type = 'sine'; o.frequency.value = 2600; lfo.frequency.value = 28; lg.gain.value = 180;
@@ -441,6 +456,7 @@ function whistle(){
   o.start(t); lfo.start(t); o.stop(t + 0.6); lfo.stop(t + 0.6);
 }
 function chime(){
+  if (muted) return;
   const a = audio(); if (!a) return;
   [523, 659, 784, 1047].forEach((f, i) => {
     const t = a.currentTime + i * 0.12, o = a.createOscillator(), g = a.createGain();
@@ -450,6 +466,7 @@ function chime(){
   });
 }
 function pop(){
+  if (muted) return;
   const a = audio(); if (!a) return;
   const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
   o.frequency.setValueAtTime(400, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.12);
@@ -652,6 +669,13 @@ function renderWhoRow(box, list, selected, onPick){
   box.innerHTML = list.map(k => `<button class="who${isUnlocked(k) ? '' : ' locked'}${k === selected ? ' on' : ''}" data-who="${k}" role="radio" aria-checked="${k === selected}" aria-label="${WHO[k]}"><canvas width="200" height="200"></canvas>${isUnlocked(k) ? '' : '<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#1d2b3a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1d2b3a" stroke-width="2.4"/></svg></span>'}</button>`).join('');
   box.querySelectorAll('.who').forEach(b => { drawWho(b); b.addEventListener('click', () => { audio(); pop(); onPick(b.dataset.who); }); });
 }
+function applySound(){
+  const b = $('#soundBtn'); b.classList.toggle('off', muted); b.setAttribute('aria-pressed', String(!muted));
+}
+$('#soundBtn').addEventListener('click', () => {
+  muted = !muted; store.set('muted', muted); applySound();
+  if (muted){ try{ speechSynthesis.cancel(); }catch(e){} } else { unlockAudio(); pop(); say('kitPick'); }
+});
 function applyLang(){
   document.documentElement.lang = lang();
   document.title = tr('title');
@@ -706,7 +730,6 @@ const TITLES = new Proxy({}, {get: (o, k) => T().titles[k]});
 const TIPS = new Proxy({}, {get: (o, k) => T().tips[k]});
 let resetArmed = false;
 function renderParent(){
-  $('#tipList').innerHTML = LEVEL_IDS.map(l => `<h3>${TITLES[l]}</h3><p>${TIPS[l]}</p>`).join('');
   $('#breakToggle').textContent = tr('breakToggle', store.get('breakOn', true));
   resetArmed = false; $('#resetBtn').textContent = tr('resetAll');
   const cc = clubColors(); $('#club1').value = cc[0]; $('#club2').value = cc[1];
@@ -1110,6 +1133,7 @@ const today = new Date().toDateString();
 if (store.get('playDay', '') !== today){ store.set('playDay', today); playMs = 0; store.set('playMs', 0); }
 
 applyLang();
+applySound();
 refreshHome();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__rv = { get G(){ return G; }, W2S, startLevel, show, drawLevelIcon };
