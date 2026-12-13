@@ -1,5 +1,5 @@
 // Offline cache for Rugby Vriendjes. Bump VERSION on every release so iPads pick up the new game.
-const VERSION = 'rv-9';
+const VERSION = 'rv-10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
