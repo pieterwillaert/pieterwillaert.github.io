@@ -217,7 +217,7 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 const I18N = {
   nl: {
     voice: ['nl-BE', 'nl'],
-    names: {hare:'de haas', dino:'de dino', turtle:'de schildpad', kangaroo:'de kangoeroe', unicorn:'de eenhoorn', bear:'de beer', fox:'de vos'},
+    names: {hare:'de haas', dino:'de dino', turtle:'de schildpad', griffin:'de griffioen', kangaroo:'de kangoeroe', unicorn:'de eenhoorn', bear:'de beer', fox:'de vos'},
     ui: {
       title:'Rugby Vriendjes', kit:'Kleedkamer', super:'Super!', newFriend:'Nieuw vriendje!', newKit:'Nieuw in de kleedkamer!',
       tipBtn:'Tip voor ouders', close:'Sluiten', breakTitle:'Tijd voor een pauze!', breakText:'Goed gespeeld. Nu even echt rugby spelen?',
@@ -227,7 +227,7 @@ const I18N = {
       resetAll:'Alle stickers wissen', resetSure:'Zeker? Tik nog eens om te wissen', resetDone:'Stickers gewist', back:'Terug', language:'Taal',
       stickersOf: k => 'Stickers van ' + I18N.nl.names[k], game:'Spel', home:'Naar huis', again:'Opnieuw', next:'Volgend spel', album:'Mijn stickers',
       pickPlayer:'Kies je speler', sound:'Geluid aan of uit', parentBtn:'Voor ouders: 3 seconden vasthouden', shirts:'Shirts', extras:'Extraatjes',
-      tryWord:'TRY!', shellWord:'KLOENK!', hopWord:'HOP!', tagWord:'TAG!',
+      tryWord:'TRY!', strongWord:'BOEM!', shellWord:'KLOENK!', hopWord:'HOP!', tagWord:'TAG!',
       voiceFound: v => 'Stem: ' + v, voiceNone:'Geen Nederlandse stem gevonden op dit toestel. De spelletjes werken ook zonder geluid.',
       soundInfo: (st, sess, sp, list) => 'Geluid: ' + (st || 'nog niet gestart') + ' · audiosessie: ' + (sess || 'niet beschikbaar') + ' · spraak: ' + (sp ? 'ja' : 'nee') + ' · stemmen: ' + (list || 'geen gevonden')
     },
@@ -245,6 +245,7 @@ const I18N = {
     },
     lines: {
       pickHare:'Dit is de haas. Hij loopt snel!', pickDino:'Dit is de roze dino. Zij loopt supersnel!',
+      pickGriffin:'Dit is de griffioen. Supersterk en supercool!', strong:'Boem! De griffioen is te sterk!',
       pickTurtle:'Dit is de schildpad. Traag, maar met een sterk schild!', pickKangaroo:'Dit is de kangoeroe. Hij kan over een das springen!', pickUnicorn:'Dit is de eenhoorn. Kijk naar de regenboog!',
       locked:'Maak eerst een stickerkaart helemaal vol. Dan krijg je een nieuw vriendje!',
       shell:'Kloenk! Het schild beschermt je!', hop:'Hop! Over de das gesprongen!',
@@ -271,7 +272,7 @@ const I18N = {
   },
   fr: {
     voice: ['fr-BE', 'fr'],
-    names: {hare:'le lièvre', dino:'la dino', turtle:'la tortue', kangaroo:'le kangourou', unicorn:'la licorne', bear:"l'ours", fox:'le renard'},
+    names: {hare:'le lièvre', dino:'la dino', turtle:'la tortue', griffin:'le griffon', kangaroo:'le kangourou', unicorn:'la licorne', bear:"l'ours", fox:'le renard'},
     ui: {
       title:'Les Copains du Rugby', kit:'Vestiaire', super:'Bravo !', newFriend:'Nouveau copain !', newKit:'Nouveau au vestiaire !',
       tipBtn:'Conseil pour les parents', close:'Fermer', breakTitle:"C'est l'heure de la pause !", breakText:'Bien joué. Et si on jouait au vrai rugby ?',
@@ -281,7 +282,7 @@ const I18N = {
       resetAll:'Effacer tous les autocollants', resetSure:'Sûr ? Touche encore pour effacer', resetDone:'Autocollants effacés', back:'Retour', language:'Langue',
       stickersOf: k => 'Les autocollants ' + deFr(I18N.fr.names[k]), game:'Jeu', home:'Accueil', again:'Recommencer', next:'Jeu suivant', album:'Mes autocollants',
       pickPlayer:'Choisis ton joueur', sound:'Son activé ou coupé', parentBtn:'Pour les parents : maintenir 3 secondes', shirts:'Maillots', extras:'Accessoires',
-      tryWord:'ESSAI !', shellWord:'BONK !', hopWord:'HOP !', tagWord:'TAG !',
+      tryWord:'ESSAI !', strongWord:'BOUM !', shellWord:'BONK !', hopWord:'HOP !', tagWord:'TAG !',
       voiceFound: v => 'Voix : ' + v, voiceNone:'Aucune voix française trouvée sur cet appareil. Les jeux fonctionnent aussi sans le son.',
       soundInfo: (st, sess, sp, list) => 'Son : ' + (st || 'pas encore démarré') + ' · session audio : ' + (sess || 'indisponible') + ' · parole : ' + (sp ? 'oui' : 'non') + ' · voix : ' + (list || 'aucune')
     },
@@ -299,6 +300,7 @@ const I18N = {
     },
     lines: {
       pickHare:'Voici le lièvre. Il court vite !', pickDino:'Voici la dino rose. Elle court super vite !',
+      pickGriffin:'Voici le griffon. Super fort et trop cool !', strong:'Boum ! Le griffon est trop fort !',
       pickTurtle:'Voici la tortue. Lente, mais avec une carapace solide !', pickKangaroo:'Voici le kangourou. Il peut sauter par-dessus un blaireau !', pickUnicorn:"Voici la licorne. Regarde l'arc-en-ciel !",
       locked:'Remplis d’abord une carte d’autocollants. Alors tu auras un nouveau copain !',
       shell:'Bonk ! La carapace te protège !', hop:'Hop ! Par-dessus le blaireau !',
@@ -325,7 +327,7 @@ const I18N = {
   },
   en: {
     voice: ['en-GB', 'en'],
-    names: {hare:'the hare', dino:'the dino', turtle:'the turtle', kangaroo:'the kangaroo', unicorn:'the unicorn', bear:'the bear', fox:'the fox'},
+    names: {hare:'the hare', dino:'the dino', turtle:'the turtle', griffin:'the griffin', kangaroo:'the kangaroo', unicorn:'the unicorn', bear:'the bear', fox:'the fox'},
     ui: {
       title:'Rugby Buddies', kit:'Changing room', super:'Great!', newFriend:'New friend!', newKit:'New in the changing room!',
       tipBtn:'Tip for parents', close:'Close', breakTitle:'Time for a break!', breakText:'Well played. How about some real rugby now?',
@@ -335,7 +337,7 @@ const I18N = {
       resetAll:'Clear all stickers', resetSure:'Sure? Tap again to clear', resetDone:'Stickers cleared', back:'Back', language:'Language',
       stickersOf: k => cap(I18N.en.names[k]) + "'s stickers", game:'Game', home:'Home', again:'Again', next:'Next game', album:'My stickers',
       pickPlayer:'Pick your player', sound:'Sound on or off', parentBtn:'For parents: hold for 3 seconds', shirts:'Shirts', extras:'Extras',
-      tryWord:'TRY!', shellWord:'BONK!', hopWord:'HOP!', tagWord:'TAG!',
+      tryWord:'TRY!', strongWord:'BOOM!', shellWord:'BONK!', hopWord:'HOP!', tagWord:'TAG!',
       voiceFound: v => 'Voice: ' + v, voiceNone:'No English voice found on this device. The games also work without sound.',
       soundInfo: (st, sess, sp, list) => 'Sound: ' + (st || 'not started yet') + ' · audio session: ' + (sess || 'not available') + ' · speech: ' + (sp ? 'yes' : 'no') + ' · voices: ' + (list || 'none found')
     },
@@ -353,6 +355,7 @@ const I18N = {
     },
     lines: {
       pickHare:"This is the hare. He's fast!", pickDino:"This is the pink dino. She's super fast!",
+      pickGriffin:'This is the griffin. Super strong and super cool!', strong:'Boom! The griffin is too strong!',
       pickTurtle:'This is the turtle. Slow, but with a strong shell!', pickKangaroo:'This is the kangaroo. He can jump over a badger!', pickUnicorn:'This is the unicorn. Look at the rainbow!',
       locked:"Fill a whole sticker sheet first. Then you'll get a new friend!",
       shell:'Bonk! The shell protects you!', hop:'Hop! Over the badger!',
@@ -482,6 +485,7 @@ const ANIMALS = {
   dino:  {head:'#ff8fc8', ear:'#c2448a', inner:'#c2448a', shirt:'#2d6cdf', hoop:'#ffffff', name:'dino'},
   turtle:{head:'#86cc6e', ear:'#86cc6e', inner:'#5a9e48', shirt:'#2d6cdf', hoop:'#ffffff', name:'schildpad'},
   kangaroo:{head:'#c98b55', ear:'#c98b55', inner:'#eab98a', shirt:'#2d6cdf', hoop:'#ffffff', name:'kangoeroe'},
+  griffin:{head:'#fbf6ea', ear:'#d9a23a', inner:'#b9781f', shirt:'#2d6cdf', hoop:'#ffffff', name:'griffioen'},
   unicorn:{head:'#fbf7ff', ear:'#fbf7ff', inner:'#ffc2e2', shirt:'#2d6cdf', hoop:'#ffffff', name:'eenhoorn'},
   badger:{head:'#9aa3ab', ear:'#3a3f45', inner:'#3a3f45', shirt:'#e2463f', hoop:'#ffd23f', name:'das'}
 };
@@ -529,9 +533,17 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   if (kind === 'dino'){ c.fillStyle = A.head; c.beginPath(); c.moveTo(-r * 0.55, r * 0.55); c.quadraticCurveTo(-r * 1.25, r * 0.7, -r * 1.55, r * 0.15); c.quadraticCurveTo(-r * 1.1, r * 0.95, -r * 0.4, r * 0.95); c.closePath(); c.fill(); c.fillStyle = A.ear; for (const t of [0.35, 0.65]){ const tx = -r * (0.6 + t * 0.8), ty = r * (0.62 - t * 0.25); c.beginPath(); c.moveTo(tx - r * 0.1, ty); c.lineTo(tx, ty - r * 0.22); c.lineTo(tx + r * 0.1, ty); c.fill(); } }
   // turtle shell behind the body
   if (kind === 'turtle'){ c.fillStyle = '#4f8f3e'; c.beginPath(); c.ellipse(0, r * 0.4, r * 1.12, r * 0.92, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#8ccf6d'; c.lineWidth = r * 0.08; for (const [hx, hy] of [[-0.75, 0.05], [0.75, 0.05], [-0.8, 0.75], [0.8, 0.75]]){ c.beginPath(); c.arc(hx * r, hy * r, r * 0.22, 0, Math.PI * 2); c.stroke(); } }
+  // griffin wings behind the body
+  if (kind === 'griffin'){
+    for (const s of [-1, 1]){
+      c.save(); c.translate(s * r * 0.7, r * 0.15); c.scale(s, 1);
+      [['#b9781f', 1.0], ['#d9a23a', 0.78], ['#f0c45a', 0.56]].forEach(([col, k]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, -r * 0.25); c.quadraticCurveTo(r * 0.95 * k, -r * 0.95 * k, r * 1.05 * k, r * 0.05); c.quadraticCurveTo(r * 0.7 * k, r * 0.1, r * 0.75 * k, r * 0.45 * k); c.quadraticCurveTo(r * 0.35 * k, r * 0.35, 0, r * 0.35); c.closePath(); c.fill(); });
+      c.restore();
+    }
+  }
   // body / shirt (the team wears the kit from the changing room)
   const team = kind !== 'badger' && o.kit !== false, K = team ? teamKit() : {shirt: A.shirt, hoop: A.hoop};
-  c.fillStyle = K.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * 0.9, r * 0.72, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = K.shirt; c.beginPath(); c.ellipse(0, r * 0.45, r * (kind === 'griffin' ? 1.02 : 0.9), r * (kind === 'griffin' ? 0.76 : 0.72), 0, 0, Math.PI * 2); c.fill();
   if (K.hoop === 'rainbow'){ ['#e2463f', '#ffd23f', '#2e9e57', '#2d6cdf'].forEach((col, i) => { c.fillStyle = col; c.fillRect(-r * 0.86, r * (0.22 + i * 0.09), r * 1.72, r * 0.09); }); }
   else { c.fillStyle = K.hoop; c.fillRect(-r * 0.86, r * 0.32, r * 1.72, r * 0.22); }
   // ears
@@ -541,6 +553,8 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   } else if (kind === 'dino'){
     c.fillStyle = A.ear;
     for (const [sx, sy, sr] of [[-0.42, -0.88, 0.17], [-0.15, -1.06, 0.2], [0.15, -1.06, 0.2], [0.42, -0.88, 0.17]]){ c.beginPath(); c.moveTo((sx - sr) * r, (sy + 0.12) * r); c.lineTo(sx * r, (sy - sr * 1.4) * r); c.lineTo((sx + sr) * r, (sy + 0.12) * r); c.closePath(); c.fill(); }
+  } else if (kind === 'griffin'){
+    [[-0.3, '#d9a23a', -0.35], [0, '#f0c45a', 0], [0.3, '#d9a23a', 0.35]].forEach(([fx, col, rot]) => { c.save(); c.translate(fx * r, -r * 0.92); c.rotate(rot); c.fillStyle = col; c.beginPath(); c.ellipse(0, -r * 0.2, r * 0.11, r * 0.3, 0, 0, Math.PI * 2); c.fill(); c.restore(); });
   } else if (kind === 'turtle'){
     // no ears
   } else if (kind === 'kangaroo'){
@@ -566,10 +580,21 @@ function drawAnimal(c, kind, x, y, r, o = {}){
   const er = kind === 'dino' ? 0.13 : 0.09;
   for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25, -r * 0.45, r * er, 0, Math.PI * 2); c.fill(); }
   c.fillStyle = '#fff'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.25 + r * 0.03, -r * 0.48, r * 0.035, 0, Math.PI * 2); c.fill(); }
-  if (kind !== 'dino'){ c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill(); }
-  c.strokeStyle = '#2a1a10'; c.lineWidth = r * 0.05; c.lineCap = 'round'; c.beginPath(); c.arc(0, -r * 0.18, r * 0.14, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
-  if (o.cheeks !== false && kind !== 'badger'){ c.fillStyle = 'rgba(255,120,140,.35)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.45, -r * 0.2, r * 0.1, 0, Math.PI * 2); c.fill(); } }
-  if (team) drawAcc(c, o.acc !== undefined ? o.acc : K.acc, r, K);
+  if (kind !== 'dino' && kind !== 'griffin'){ c.fillStyle = kind === 'hare' ? '#e86a8a' : '#2a1a10'; c.beginPath(); c.ellipse(0, -r * 0.22, r * 0.09, r * 0.065, 0, 0, Math.PI * 2); c.fill(); }
+  if (kind !== 'griffin'){ c.strokeStyle = '#2a1a10'; c.lineWidth = r * 0.05; c.lineCap = 'round'; c.beginPath(); c.arc(0, -r * 0.18, r * 0.14, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
+  if (kind === 'griffin'){
+    // hooked golden beak with a confident grin
+    c.fillStyle = '#ffb703'; c.beginPath(); c.moveTo(-r * 0.2, -r * 0.3); c.quadraticCurveTo(0, -r * 0.4, r * 0.2, -r * 0.3); c.quadraticCurveTo(r * 0.16, -r * 0.08, 0, r * 0.02); c.quadraticCurveTo(-r * 0.16, -r * 0.08, -r * 0.2, -r * 0.3); c.fill();
+    c.strokeStyle = '#b97300'; c.lineWidth = r * 0.04; c.beginPath(); c.moveTo(-r * 0.15, -r * 0.16); c.quadraticCurveTo(0, -r * 0.06, r * 0.17, -r * 0.2); c.stroke();
+    // cool sunglasses, always on
+    c.fillStyle = '#111827'; for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.06, -r * 0.56); c.lineTo(s * r * 0.46, -r * 0.56); c.quadraticCurveTo(s * r * 0.46, -r * 0.33, s * r * 0.26, -r * 0.33); c.quadraticCurveTo(s * r * 0.06, -r * 0.33, s * r * 0.06, -r * 0.56); c.fill(); }
+    c.fillRect(-r * 0.08, -r * 0.56, r * 0.16, r * 0.05);
+    c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = r * 0.035; for (const s of [-1, 1]){ c.beginPath(); c.moveTo(s * r * 0.14 - r * 0.02, -r * 0.5); c.lineTo(s * r * 0.24, -r * 0.42); c.stroke(); }
+    // a little sparkle, because he's handsome
+    c.fillStyle = '#fff6c2'; c.save(); c.translate(r * 0.62, -r * 0.7); c.beginPath(); for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, rr = i % 2 ? r * 0.04 : r * 0.14; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.restore();
+  }
+  if (o.cheeks !== false && kind !== 'badger' && kind !== 'griffin'){ c.fillStyle = 'rgba(255,120,140,.35)'; for (const s of [-1, 1]){ c.beginPath(); c.arc(s * r * 0.45, -r * 0.2, r * 0.1, 0, Math.PI * 2); c.fill(); } }
+  if (team){ const acc = o.acc !== undefined ? o.acc : K.acc; if (!(kind === 'griffin' && acc === 'glasses')) drawAcc(c, acc, r, K); }
   c.restore();
 }
 function drawBall(c, x, y, r, rot = 0.5){
@@ -587,13 +612,13 @@ function drawStar(c, x, y, r, fill){
 // ============================================================ levels, stickers, level art
 const LEVEL_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const NEXT = {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: null};
-const CHARS = ['hare', 'dino', 'turtle', 'kangaroo', 'unicorn'];
-const UNLOCK = {turtle: 1, kangaroo: 2, unicorn: 3}; // number of full sticker sheets needed
-const SPEED = {hare: 10, dino: 18, turtle: 7, kangaroo: 13, unicorn: 12, bear: 10, fox: 10};
+const CHARS = ['hare', 'dino', 'turtle', 'griffin', 'kangaroo', 'unicorn'];
+const UNLOCK = {turtle: 1, griffin: 2, kangaroo: 3, unicorn: 4}; // number of full sticker sheets needed
+const SPEED = {hare: 10, dino: 18, turtle: 7, griffin: 14, kangaroo: 13, unicorn: 12, bear: 10, fox: 10};
 const WHO = new Proxy({}, {get: (o, k) => T().names[k]});
 const NAMES = WHO;
 const fullSheets = () => CHARS.filter(k => sheet(k).length >= 8).length;
-const isUnlocked = k => !UNLOCK[k] || fullSheets() >= UNLOCK[k];
+const isUnlocked = k => !UNLOCK[k] || fullSheets() >= UNLOCK[k] || sheet(k).length > 0;
 const unlockedChars = () => CHARS.filter(isUnlocked);
 const totalStickers = () => CHARS.reduce((n, k) => n + sheet(k).length, 0);
 const runner = () => { const k = store.get('runner', 'hare'); return CHARS.includes(k) && isUnlocked(k) ? k : 'hare'; };
@@ -664,7 +689,7 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 const STAR_SVG = '<span class="done"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" stroke="#c98a00" stroke-width="1.5"/></svg></span>';
 $('#levels').innerHTML = LEVEL_IDS.map(l => `<button class="level" data-level="${l}" aria-label="Spel ${l}"><canvas width="240" height="240"></canvas>${STAR_SVG}</button>`).join('');
 function drawWho(btn){ const cv = btn.querySelector('canvas'), c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); drawAnimal(c, btn.dataset.who, cv.width / 2, cv.height * 0.56, cv.width * 0.26); }
-const PICK_LINE = {hare:'pickHare', dino:'pickDino', turtle:'pickTurtle', kangaroo:'pickKangaroo', unicorn:'pickUnicorn'};
+const PICK_LINE = {hare:'pickHare', dino:'pickDino', turtle:'pickTurtle', griffin:'pickGriffin', kangaroo:'pickKangaroo', unicorn:'pickUnicorn'};
 function renderWhoRow(box, list, selected, onPick){
   box.innerHTML = list.map(k => `<button class="who${isUnlocked(k) ? '' : ' locked'}${k === selected ? ' on' : ''}" data-who="${k}" role="radio" aria-checked="${k === selected}" aria-label="${WHO[k]}"><canvas width="200" height="200"></canvas>${isUnlocked(k) ? '' : '<span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#1d2b3a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1d2b3a" stroke-width="2.4"/></svg></span>'}</button>`).join('');
   box.querySelectorAll('.who').forEach(b => { drawWho(b); b.addEventListener('click', () => { audio(); pop(); onPick(b.dataset.who); }); });
@@ -941,6 +966,10 @@ function carrierCheck(p){
       G.shellUsed = true; G.safeUntil = G.t + 1; const d = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.x += (b.x - p.x) / d * 5; b.y = Math.max(2, Math.min(FH - 2, b.y + (b.y - p.y) / d * 5));
       G.fx = {text: tr('shellWord'), x: p.x, y: p.y, t: G.t}; pop(); say('shell'); return false;
     }
+    if (p.kind === 'griffin' && (G.strong || 0) < 2){ // strong: the first two tags bounce off
+      G.strong = (G.strong || 0) + 1; G.safeUntil = G.t + 0.9; const d = Math.hypot(b.x - p.x, b.y - p.y) || 1; b.x += (b.x - p.x) / d * 6; b.y = Math.max(2, Math.min(FH - 2, b.y + (b.y - p.y) / d * 6));
+      G.fx = {text: tr('strongWord'), x: p.x, y: p.y, t: G.t}; pop(); say('strong'); return false;
+    }
     if (p.kind === 'kangaroo' && !G.hopUsed){ // one hop over a defender
       G.hopUsed = true; G.safeUntil = G.t + 0.8; G.hopAt = G.t; G.fx = {text: tr('hopWord'), x: p.x, y: p.y, t: G.t}; pop(); say('hop'); return false;
     }
@@ -1061,9 +1090,9 @@ function render(){
   if (G.ribbonFx){
     const R = G.ribbonFx, k = Math.min(1, R.t / 0.5), x = R.x0 + (R.b.x + 1 - R.x0) * k, y = R.y0 + (R.b.y - 1.5 - R.y0) * k - Math.sin(k * Math.PI) * 2;
     ribbon(ctx, x, y, 0.9, k * 5);
-    if (k < 1 || R.t < 1.6){ ctx.save(); ctx.font = 'bold 2.6px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1d2b3a'; ctx.lineWidth = 0.4; ctx.strokeText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.fillText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.restore(); }
+    if (k < 1 || R.t < 1.6){ ctx.save(); ctx.font = 'bold 2.6px system-ui'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1d2b3a'; ctx.lineWidth = 0.4; ctx.strokeText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.fillText(tr('tagWord'), R.b.x, R.b.y - 4.2); ctx.restore(); }
   }
-  if (G.fx && G.t - G.fx.t < 1.4){ const f = G.fx, up = (G.t - f.t) * 2; ctx.save(); ctx.font = 'bold 2.8px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 0.45; ctx.strokeStyle = '#1d2b3a'; ctx.fillStyle = '#ffd23f'; ctx.strokeText(f.text, f.x, f.y - 4.5 - up); ctx.fillText(f.text, f.x, f.y - 4.5 - up); ctx.restore(); }
+  if (G.fx && G.t - G.fx.t < 1.4){ const f = G.fx, up = (G.t - f.t) * 2; ctx.save(); ctx.font = 'bold 2.8px system-ui'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 0.45; ctx.strokeStyle = '#1d2b3a'; ctx.fillStyle = '#ffd23f'; ctx.strokeText(f.text, f.x, f.y - 4.5 - up); ctx.fillText(f.text, f.x, f.y - 4.5 - up); ctx.restore(); }
   drawBall(ctx, G.ball.x, G.ball.y, G.ball.state === 'grounded' ? 1.1 : 0.95, G.ball.rot || 0.5);
   if (G.state === 'ground'){
     const b = G.ball, k = Math.sin(G.t * 6) * 0.6;
